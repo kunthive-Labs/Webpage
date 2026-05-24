@@ -367,7 +367,7 @@ function App() {
               className="flex justify-center gap-12 sm:gap-20 pt-8"
             >
               <a 
-                href="https://github.com/Kunthive-Labs"
+                href="https://github.com/kunthive-Labs"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
@@ -377,7 +377,9 @@ function App() {
               </a>
 
               <a 
-                href="mailto:contact@kunthive.com"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=kunthive@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
                 aria-label="Email"
               >
