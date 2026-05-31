@@ -115,10 +115,13 @@ function App() {
       
       {/* Navigation */}
       <nav className="fixed top-0 left-0 w-full z-50 py-10 px-6 mix-blend-difference">
-        <div className="container-custom flex justify-center">
-          <div className="flex items-center gap-16 text-[10px] font-medium tracking-[0.3em] uppercase text-[#A1A1AA]">
+        <div className="container-custom flex justify-between items-center">
+          <button onClick={() => scrollTo('home')} className="text-sm font-semibold tracking-tight text-white cursor-pointer hover:opacity-80 transition-opacity">
+            Kunthive Labs
+          </button>
+          <div className="flex items-center gap-12 text-sm font-normal text-[#A1A1AA]">
             <button onClick={() => scrollTo('home')} className="hover:text-white transition-colors cursor-pointer">Home</button>
-            <button onClick={() => scrollTo('labs')} className="hover:text-white transition-colors cursor-pointer">Labs</button>
+            <button onClick={() => scrollTo('labs')} className="hover:text-white transition-colors cursor-pointer">Lab</button>
             <button onClick={() => scrollTo('collaborate')} className="hover:text-white transition-colors cursor-pointer">Collaborate</button>
           </div>
         </div>
