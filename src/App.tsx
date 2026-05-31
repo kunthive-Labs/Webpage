@@ -1,6 +1,7 @@
 import { ArrowRight, Github, Mail } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
+import logo from './assets/klab-logo.png';
 
 // --- Components: Icons ---
 
@@ -114,10 +115,10 @@ function App() {
     <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black font-inter">
       
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 w-full z-50 py-10 px-6 mix-blend-difference">
+      <nav className="fixed top-0 left-0 w-full z-50 py-2 px-6 bg-[#050505]/80 backdrop-blur-md border-b border-white/[0.05]">
         <div className="container-custom flex justify-between items-center">
-          <button onClick={() => scrollTo('home')} className="text-sm font-semibold tracking-tight text-white cursor-pointer hover:opacity-80 transition-opacity">
-            Kunthive Labs
+          <button onClick={() => scrollTo('home')} className="cursor-pointer hover:opacity-80 transition-opacity flex items-center">
+            <img src={logo} alt="Kunthive Labs" className="h-16 w-auto invert" />
           </button>
           <div className="flex items-center gap-12 text-sm font-normal text-[#A1A1AA]">
             <button onClick={() => scrollTo('home')} className="hover:text-white transition-colors cursor-pointer">Home</button>
