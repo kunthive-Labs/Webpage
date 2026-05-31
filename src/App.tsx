@@ -1,6 +1,25 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Github, Mail } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
+
+// --- Components: Icons ---
+
+const DiscordIcon = ({ size = 20 }: { size?: number }) => (
+  <svg 
+    width={size} 
+    height={size} 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="currentColor" 
+    strokeWidth="2" 
+    strokeLinecap="round" 
+    strokeLinejoin="round"
+  >
+    <path d="M18 6a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7l-4 4v-4H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h13z" />
+    <circle cx="8" cy="12" r="1" fill="currentColor" />
+    <circle cx="16" cy="12" r="1" fill="currentColor" />
+  </svg>
+);
 
 // --- Components: Geometric Illustrations ---
 
@@ -84,30 +103,46 @@ const stagger: Variants = {
 // --- Main Component ---
 
 function App() {
+  const scrollTo = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black">
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black font-inter">
       
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 w-full z-50 py-10 px-6 mix-blend-difference">
+        <div className="container-custom flex justify-center">
+          <div className="flex items-center gap-16 text-[10px] font-medium tracking-[0.3em] uppercase text-[#A1A1AA]">
+            <button onClick={() => scrollTo('home')} className="hover:text-white transition-colors cursor-pointer">Home</button>
+            <button onClick={() => scrollTo('labs')} className="hover:text-white transition-colors cursor-pointer">Labs</button>
+            <button onClick={() => scrollTo('collaborate')} className="hover:text-white transition-colors cursor-pointer">Collaborate</button>
+          </div>
+        </div>
+      </nav>
+
       {/* Hero Section */}
-      <section className="min-h-[85vh] flex flex-col justify-center py-[120px]">
+      <section id="home" className="min-h-screen flex flex-col justify-center pt-32 pb-24">
         <div className="container-custom">
           <motion.div 
             initial="hidden"
             animate="visible"
             variants={stagger}
-            className="space-y-12"
+            className="space-y-10"
           >
             <motion.h1 
               variants={fadeIn}
-              className="hero-heading font-bold text-white max-w-[900px]"
+              className="hero-heading font-bold text-white max-w-[1100px] tracking-[-0.04em]"
             >
-              Architecting the next<br />
-              generation of autonomous<br />
-              intelligence.
+              Building the future of intelligent software.
             </motion.h1>
             
             <motion.p 
               variants={fadeIn}
-              className="text-xl md:text-2xl text-[#A1A1AA] font-normal leading-relaxed max-w-[640px]"
+              className="text-xl md:text-2xl text-[#A1A1AA] font-normal leading-relaxed max-w-[720px]"
             >
               Kunthive Labs is an AI research and product collective. We build high-performance systems that bridge the gap between neural reasoning and symbolic logic.
             </motion.p>
@@ -116,11 +151,11 @@ function App() {
       </section>
 
       {/* Projects Section */}
-      <section className="section-border">
+      <section id="labs" className="section-border">
         {projects.map((project) => (
-          <div key={project.id} className="section-border first:border-t-0 py-[80px]">
+          <div key={project.id} className="section-border first:border-t-0 py-[100px] md:py-[120px]">
             <div className="container-custom">
-              <div className="grid grid-cols-1 lg:grid-cols-[1fr_500px] gap-20 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_500px] gap-20 items-center">
                 
                 {/* Left Column */}
                 <motion.div 
@@ -128,7 +163,7 @@ function App() {
                   whileInView="visible"
                   viewport={{ once: true, margin: "-100px" }}
                   variants={fadeIn}
-                  className="space-y-8"
+                  className="space-y-10"
                 >
                   <div className="flex items-center gap-4 text-xs font-medium tracking-[0.2em] text-[#52525B] uppercase">
                     <span>{project.id}</span>
@@ -136,7 +171,7 @@ function App() {
                     <span>{project.status}</span>
                   </div>
                   
-                  <div className="space-y-4">
+                  <div className="space-y-6">
                     <h3 className="text-3xl md:text-4xl font-semibold tracking-tight">{project.title}</h3>
                     <p className="text-lg text-[#A1A1AA] leading-relaxed font-normal max-w-[540px]">
                       {project.description}
@@ -148,9 +183,10 @@ function App() {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 text-sm font-medium text-white transition-all"
+                      className="group inline-flex items-center gap-3 text-sm font-medium text-white transition-all"
                     >
-                      <span className="link-underline">View on GitHub</span>
+                      <Github size={18} className="text-[#A1A1AA] group-hover:text-white transition-colors" />
+                      <span className="link-underline">View Repository</span>
                       <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                     </a>
                   </div>
@@ -162,7 +198,7 @@ function App() {
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 1.2, delay: 0.2 }}
-                  className="h-[300px] md:h-[360px] bg-[#0A0A0A] border border-[#1A1A1A] rounded-[2px] flex items-center justify-center overflow-hidden relative"
+                  className="h-[300px] md:h-[400px] bg-[#0A0A0A] border border-[#1A1A1A] rounded-[2px] flex items-center justify-center overflow-hidden relative"
                 >
                   <div className="absolute inset-0 bg-[radial-gradient(#1A1A1A_1px,transparent_1px)] [background-size:24px_24px] opacity-20" />
                   <div className="relative w-full h-full max-w-[80%] max-h-[80%]">
@@ -175,56 +211,61 @@ function App() {
         ))}
       </section>
 
-      {/* Build With Us (Collaboration) Section */}
-      <section className="section-border pt-[100px] pb-[120px]">
-        <div className="container-custom">
+      {/* Collaborate Section */}
+      <section id="collaborate" className="section-border py-48 md:py-64">
+        <div className="container-custom text-center">
           <motion.div 
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="space-y-16"
+            className="space-y-16 max-w-[800px] mx-auto"
           >
             <motion.h2 
               variants={fadeIn}
-              className="text-4xl md:text-5xl font-bold tracking-tight"
+              className="text-4xl md:text-6xl font-bold tracking-tight text-white"
             >
               Build with us.
             </motion.h2>
             
             <motion.p 
               variants={fadeIn}
-              className="text-xl md:text-2xl text-[#A1A1AA] leading-relaxed max-w-[640px] font-normal"
+              className="text-xl md:text-2xl text-[#A1A1AA] leading-relaxed font-normal"
             >
               We are actively seeking collaborators for open-source AI initiatives, research explorations, and experimental tool development. 
             </motion.p>
 
             <motion.div 
               variants={fadeIn}
-              className="flex flex-col sm:flex-row gap-10 sm:gap-20 pt-8"
+              className="flex justify-center gap-12 sm:gap-20 pt-8"
             >
-              <div className="group flex flex-col gap-3">
-                <span className="text-xs font-medium tracking-[0.2em] text-[#52525B] uppercase">Email</span>
-                <a 
-                  href="mailto:contact@kunthive.com"
-                  className="text-lg font-medium hover:text-[#A1A1AA] transition-colors border-b border-transparent hover:border-[#1A1A1A] pb-1 w-fit"
-                >
-                  contact@kunthive.com
-                </a>
-              </div>
+              <a 
+                href="https://github.com/Kunthive-Labs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
+                aria-label="GitHub"
+              >
+                <Github size={32} />
+              </a>
+
+              <a 
+                href="mailto:contact@kunthive.com"
+                className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
+                aria-label="Email"
+              >
+                <Mail size={32} />
+              </a>
               
-              <div className="group flex flex-col gap-3">
-                <span className="text-xs font-medium tracking-[0.2em] text-[#52525B] uppercase">GitHub</span>
-                <a 
-                  href="https://github.com/Kunthive-Labs"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:text-[#A1A1AA] transition-colors border-b border-transparent hover:border-[#1A1A1A] pb-1 w-fit"
-                >
-                  <span className="text-lg font-medium">@Kunthive-Labs</span>
-                  <ArrowRight size={16} />
-                </a>
-              </div>
+              <a 
+                href="https://discord.gg/kunthive" // Placeholder link
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
+                aria-label="Discord"
+              >
+                <DiscordIcon size={32} />
+              </a>
             </motion.div>
           </motion.div>
         </div>
@@ -234,7 +275,7 @@ function App() {
       <footer className="section-border py-12">
         <div className="container-custom flex justify-between items-center text-[11px] font-medium tracking-[0.2em] text-[#52525B] uppercase">
           <span>Kunthive Labs © 2026</span>
-          <div className="hidden sm:flex gap-8">
+          <div className="hidden sm:flex gap-12">
             <span className="hover:text-white cursor-default transition-colors">Neural reasoning</span>
             <span className="hover:text-white cursor-default transition-colors">Symbolic logic</span>
           </div>
