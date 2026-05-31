@@ -5,7 +5,7 @@
   --bg: #050505;
   --text-primary: #FFFFFF;
   --text-secondary: #A1A1AA;
-  --border: #1A1A1A;
+  --border-subtle: rgba(255, 255, 255, 0.06);
   
   background-color: var(--bg);
   color: var(--text-primary);
@@ -30,12 +30,20 @@ body {
   }
 }
 
-.max-w-hero {
-  max-width: 1000px;
+/* Global Container System */
+.container-custom {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
 }
 
-.max-w-content {
-  max-width: 1200px;
+/* Typography Clamping */
+.hero-heading {
+  font-size: clamp(48px, 8vw, 110px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 
 /* Link Underline Animation */
@@ -60,4 +68,9 @@ body {
 .link-underline:hover::after {
   transform: scaleX(1);
   transform-origin: bottom left;
+}
+
+/* Section Separator */
+.section-border {
+  border-top: 1px solid var(--border-subtle);
 }
