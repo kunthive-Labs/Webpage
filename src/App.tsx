@@ -1,219 +1,244 @@
-import { Github, ArrowUpRight, Code2, Sparkles, Binary } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 
+// --- Components: Geometric Illustrations ---
+
+const DiagramOne = () => (
+  <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full opacity-40">
+    <rect x="50" y="50" width="300" height="200" stroke="#333" strokeWidth="1" />
+    <line x1="50" y1="100" x2="350" y2="100" stroke="#333" strokeWidth="1" />
+    <line x1="50" y1="150" x2="350" y2="150" stroke="#333" strokeWidth="1" />
+    <line x1="50" y1="200" x2="350" y2="200" stroke="#333" strokeWidth="1" />
+    <line x1="150" y1="50" x2="150" y2="250" stroke="#333" strokeWidth="1" />
+    <circle cx="250" cy="125" r="40" stroke="#666" strokeWidth="1" strokeDasharray="4 4" />
+    <path d="M150 150L250 125L350 150" stroke="#FFF" strokeWidth="0.5" />
+  </svg>
+);
+
+const DiagramTwo = () => (
+  <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full opacity-40">
+    <circle cx="200" cy="150" r="100" stroke="#333" strokeWidth="1" />
+    <circle cx="200" cy="150" r="70" stroke="#444" strokeWidth="1" />
+    <circle cx="200" cy="150" r="40" stroke="#666" strokeWidth="1" />
+    <line x1="200" y1="50" x2="200" y2="250" stroke="#333" strokeWidth="1" />
+    <line x1="100" y1="150" x2="300" y2="150" stroke="#333" strokeWidth="1" />
+    <rect x="180" y="130" width="40" height="40" stroke="#FFF" strokeWidth="0.5" transform="rotate(45 200 150)" />
+  </svg>
+);
+
+const DiagramThree = () => (
+  <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full opacity-40">
+    <path d="M50 250L150 50L250 250L350 50" stroke="#333" strokeWidth="1" />
+    <rect x="140" y="40" width="20" height="20" stroke="#FFF" strokeWidth="1" />
+    <rect x="240" y="240" width="20" height="20" stroke="#FFF" strokeWidth="1" />
+    <line x1="50" y1="50" x2="350" y2="250" stroke="#222" strokeWidth="1" />
+    <line x1="50" y1="250" x2="350" y2="50" stroke="#222" strokeWidth="1" />
+  </svg>
+);
+
+// --- Data ---
+
 const projects = [
   {
+    id: "01",
     title: "Neuro-Symbolic API",
-    description: "A lightweight framework combining LLM reasoning with deterministic symbolic execution for reliable AI outputs.",
-    link: "https://github.com/Kunthive-Labs/neuro-symbolic-api",
-    tag: "Core Framework",
-    icon: <Binary className="text-purple-400" size={24} />
+    description: "A specialized bridge for integrating large language models with deterministic symbolic reasoning. Designed for mission-critical AI applications requiring zero-shot reliability.",
+    status: "Production",
+    github: "https://github.com/Kunthive-Labs/neuro-symbolic-api",
+    illustration: <DiagramOne />
   },
   {
+    id: "02",
     title: "Vision-Language Embeddings",
-    description: "Fast, local embedding models optimized for multimodal search pipelines and visual reasoning tasks.",
-    link: "https://github.com/Kunthive-Labs/vision-embeddings",
-    tag: "Computer Vision",
-    icon: <Sparkles className="text-purple-400" size={24} />
+    description: "Multimodal embedding models optimized for edge device inference. Achieving state-of-the-art retrieval performance across diverse visual-textual datasets.",
+    status: "Alpha",
+    github: "https://github.com/Kunthive-Labs/vision-embeddings",
+    illustration: <DiagramTwo />
   },
   {
+    id: "03",
     title: "Autonomous Agent Core",
-    description: "Experimental runtime for long-lived, goal-oriented AI agents with persistent memory and tool-use capabilities.",
-    link: "https://github.com/Kunthive-Labs/agent-core",
-    tag: "Agentic AI",
-    icon: <Code2 className="text-purple-400" size={24} />
+    description: "The architectural foundation for long-context autonomous agents. Featuring hierarchical goal decomposition and persistent state management.",
+    status: "Experimental",
+    github: "https://github.com/Kunthive-Labs/agent-core",
+    illustration: <DiagramThree />
   }
 ];
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15
-    }
+// --- Animation Variants ---
+
+const fadeIn: Variants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { duration: 0.8, ease: [0.21, 0.45, 0.32, 0.9] }
   }
 };
 
-const itemVariants: Variants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      ease: [0.22, 1, 0.36, 1]
-    }
-  }
+const stagger: Variants = {
+  visible: { transition: { staggerChildren: 0.1 } }
 };
+
+// --- Main Component ---
 
 function App() {
   return (
-    <div className="relative min-h-screen bg-[#030005] text-[#f4f0f7] selection:bg-purple-500/30 overflow-hidden">
-      {/* Background Decor */}
-      <div className="bg-glow" />
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-20">
-        <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-purple-900/20 blur-[120px] rounded-full" />
-        <div className="absolute top-[60%] -right-[10%] w-[50%] h-[50%] bg-indigo-900/10 blur-[120px] rounded-full" />
-      </div>
-
-      <main className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 py-20 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
-        
-        {/* Left Column: Fixed Header on Desktop */}
-        <div className="lg:col-span-5 lg:sticky lg:top-32 h-fit space-y-12">
-          <motion.header 
-            initial={{ x: -20, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="space-y-8"
-          >
-            <div className="inline-block">
-              <span className="font-mono text-[10px] uppercase tracking-[0.4em] text-purple-400/60 mb-4 block">
-                Research & Development
-              </span>
-              <h1 className="text-5xl md:text-7xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-br from-white via-white to-purple-400/50 leading-tight">
-                Kunthive <br /> Labs
-              </h1>
-            </div>
-            
-            <p className="text-xl md:text-2xl text-purple-100/60 leading-relaxed font-light max-w-lg">
-              Architecting the next generation of <span className="text-white font-medium">autonomous intelligence</span>. 
-              We build tools that bridge the gap between neural reasoning and symbolic logic.
-            </p>
-
-            <div className="flex items-center gap-8 pt-4">
-              <a 
-                href="mailto:contact@kunthive.com" 
-                className="group flex flex-col gap-1 transition-colors duration-300"
-              >
-                <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400/40 group-hover:text-purple-400/80">Connect</span>
-                <span className="text-sm font-medium border-b border-transparent group-hover:border-purple-400/50 pb-1">Email</span>
-              </a>
-              <a 
-                href="https://github.com/Kunthive-Labs" 
-                target="_blank"
-                className="group flex flex-col gap-1 transition-colors duration-300"
-              >
-                <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400/40 group-hover:text-purple-400/80">Follow</span>
-                <span className="text-sm font-medium border-b border-transparent group-hover:border-purple-400/50 pb-1">GitHub</span>
-              </a>
-            </div>
-          </motion.header>
-        </div>
-
-        {/* Right Column: Scrollable Projects */}
-        <div className="lg:col-span-7 space-y-24">
-          <motion.section 
-            variants={containerVariants}
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black">
+      
+      {/* Hero Section */}
+      <section className="px-6 pt-32 pb-48 md:pt-48 md:pb-64">
+        <div className="max-w-[1000px] mx-auto">
+          <motion.div 
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            className="space-y-16"
+            animate="visible"
+            variants={stagger}
+            className="space-y-12"
           >
-            <div className="flex items-center gap-4">
-              <div className="h-px flex-1 bg-gradient-to-r from-purple-500/20 to-transparent" />
-              <h2 className="font-mono text-[10px] uppercase tracking-[0.4em] text-purple-400/60 whitespace-nowrap">
-                Current Initiatives
-              </h2>
-            </div>
+            <motion.h1 
+              variants={fadeIn}
+              className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-[-0.04em] leading-[1.05] text-white"
+            >
+              Architecting the next<br />
+              generation of autonomous<br />
+              intelligence.
+            </motion.h1>
+            
+            <motion.p 
+              variants={fadeIn}
+              className="text-xl md:text-2xl text-[#A1A1AA] font-normal leading-relaxed max-w-2xl"
+            >
+              Kunthive Labs is an AI research and product collective. We build high-performance systems that bridge the gap between neural reasoning and symbolic logic.
+            </motion.p>
+          </motion.div>
+        </div>
+      </section>
 
-            <div className="space-y-32 lg:space-y-48">
-              {projects.map((project, index) => (
-                <motion.div 
-                  key={index} 
-                  variants={itemVariants}
-                  className="group relative"
-                >
-                  <div className="flex flex-col space-y-6">
-                    <div className="flex items-start justify-between">
-                      <div className="space-y-4">
-                        <div className="flex items-center gap-3">
-                          {project.icon}
-                          <span className="font-mono text-[9px] uppercase tracking-widest px-2 py-1 bg-purple-500/10 rounded text-purple-400/80">
-                            {project.tag}
-                          </span>
-                        </div>
-                        <h3 className="text-3xl md:text-4xl font-semibold text-white/90 group-hover:text-white transition-colors duration-500">
-                          {project.title}
-                        </h3>
-                      </div>
-                      <a 
-                        href={project.link} 
-                        className="p-3 rounded-full border border-white/5 bg-white/[0.02] text-white/40 group-hover:text-purple-400 group-hover:border-purple-500/30 transition-all duration-500 hover:scale-110"
-                      >
-                        <ArrowUpRight size={22} />
-                      </a>
-                    </div>
-                    
-                    <p className="text-lg md:text-xl text-purple-100/50 leading-relaxed font-light group-hover:text-purple-100/70 transition-colors duration-500">
-                      {project.description}
-                    </p>
-
-                    <div className="pt-4 flex items-center gap-6">
-                      <a 
-                        href={project.link} 
-                        className="text-xs font-mono uppercase tracking-[0.2em] text-purple-400/60 hover:text-purple-400 transition-colors duration-300"
-                      >
-                        Explore Repository
-                      </a>
-                      <div className="h-px w-12 bg-purple-500/20 group-hover:w-20 transition-all duration-500" />
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.section>
-
-          {/* Footer / Collaboration Call */}
-          <motion.footer 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            viewport={{ once: true }}
-            className="pt-32 pb-12 space-y-12"
-          >
-            <div className="p-8 lg:p-12 rounded-3xl border border-purple-500/10 bg-gradient-to-b from-purple-500/[0.03] to-transparent backdrop-blur-sm relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform duration-700">
-                <Code2 size={120} strokeWidth={0.5} />
-              </div>
+      {/* Projects Section */}
+      <section className="border-t border-[#1A1A1A]">
+        {projects.map((project) => (
+          <div key={project.id} className="border-b border-[#1A1A1A] px-6 py-24 md:py-32">
+            <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               
-              <div className="relative z-10 space-y-8 max-w-lg">
-                <h2 className="text-3xl font-semibold tracking-tight">Let's build together.</h2>
-                <p className="text-lg text-purple-100/50 font-light">
-                  We are open to collaboration on open-source projects, research papers, and experimental AI tools. 
-                </p>
-                <div className="flex gap-4">
+              {/* Left: Content */}
+              <motion.div 
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-100px" }}
+                variants={fadeIn}
+                className="space-y-10"
+              >
+                <div className="flex items-center gap-4 text-xs font-medium tracking-widest text-[#52525B] uppercase">
+                  <span>{project.id}</span>
+                  <div className="w-1 h-1 bg-[#27272A] rounded-full" />
+                  <span>{project.status}</span>
+                </div>
+                
+                <div className="space-y-6">
+                  <h3 className="text-3xl md:text-4xl font-semibold tracking-tight">{project.title}</h3>
+                  <p className="text-lg text-[#A1A1AA] leading-relaxed font-normal">
+                    {project.description}
+                  </p>
+                </div>
+
+                <div className="pt-4">
                   <a 
-                    href="mailto:contact@kunthive.com"
-                    className="px-6 py-3 rounded-full bg-white text-black font-medium text-sm hover:bg-purple-200 transition-colors duration-300"
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 text-sm font-medium text-white transition-all"
                   >
-                    Contact Us
-                  </a>
-                  <a 
-                    href="https://github.com/Kunthive-Labs"
-                    className="px-6 py-3 rounded-full border border-white/10 text-white font-medium text-sm hover:bg-white/5 transition-colors duration-300 flex items-center gap-2"
-                  >
-                    <Github size={16} /> GitHub
+                    <span className="link-underline">View on GitHub</span>
+                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                   </a>
                 </div>
-              </div>
-            </div>
+              </motion.div>
 
-            <div className="flex justify-between items-center text-[10px] font-mono uppercase tracking-widest text-purple-400/30 px-4">
-              <span>© 2026 Kunthive Labs</span>
-              <div className="flex gap-6">
-                <span className="hover:text-purple-400/60 cursor-default">Privacy</span>
-                <span className="hover:text-purple-400/60 cursor-default">Terms</span>
-              </div>
+              {/* Right: Illustration */}
+              <motion.div 
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 1.2, delay: 0.2 }}
+                className="h-[300px] md:h-[400px] bg-[#0A0A0A] border border-[#1A1A1A] rounded-[2px] flex items-center justify-center overflow-hidden relative group"
+              >
+                <div className="absolute inset-0 bg-[radial-gradient(#1A1A1A_1px,transparent_1px)] [background-size:20px_20px] opacity-20" />
+                <div className="relative w-full h-full max-w-[80%] max-h-[80%]">
+                  {project.illustration}
+                </div>
+              </motion.div>
             </div>
-          </motion.footer>
+          </div>
+        ))}
+      </section>
+
+      {/* Build With Us (Collaboration) Section */}
+      <section className="px-6 py-48 md:py-64">
+        <div className="max-w-[1000px] mx-auto">
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="space-y-16"
+          >
+            <motion.h2 
+              variants={fadeIn}
+              className="text-4xl md:text-5xl font-bold tracking-tight"
+            >
+              Build with us.
+            </motion.h2>
+            
+            <motion.p 
+              variants={fadeIn}
+              className="text-xl md:text-2xl text-[#A1A1AA] leading-relaxed max-w-2xl font-normal"
+            >
+              We are actively seeking collaborators for open-source AI initiatives, research explorations, and experimental tool development. 
+            </motion.p>
+
+            <motion.div 
+              variants={fadeIn}
+              className="flex flex-col sm:flex-row gap-10 sm:gap-20 pt-8"
+            >
+              <a 
+                href="mailto:contact@kunthive.com"
+                className="group flex flex-col gap-3"
+              >
+                <span className="text-xs font-medium tracking-widest text-[#52525B] uppercase">Email</span>
+                <span className="text-lg font-medium group-hover:text-[#A1A1AA] transition-colors border-b border-transparent group-hover:border-[#1A1A1A] pb-1 w-fit">
+                  contact@kunthive.com
+                </span>
+              </a>
+              
+              <a 
+                href="https://github.com/Kunthive-Labs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col gap-3"
+              >
+                <span className="text-xs font-medium tracking-widest text-[#52525B] uppercase">GitHub</span>
+                <div className="flex items-center gap-2 group-hover:text-[#A1A1AA] transition-colors border-b border-transparent group-hover:border-[#1A1A1A] pb-1 w-fit">
+                  <span className="text-lg font-medium">@Kunthive-Labs</span>
+                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                </div>
+              </a>
+            </motion.div>
+          </motion.div>
         </div>
-      </main>
+      </section>
 
-      {/* Decorative vertical lines */}
-      <div className="fixed top-0 left-[5%] lg:left-[8%] w-px h-full bg-gradient-to-b from-purple-500/10 via-transparent to-transparent pointer-events-none" />
-      <div className="fixed top-0 right-[5%] lg:right-[8%] w-px h-full bg-gradient-to-b from-transparent via-purple-500/10 to-transparent pointer-events-none" />
+      {/* Minimal Footer */}
+      <footer className="px-6 py-12 border-t border-[#1A1A1A]">
+        <div className="max-w-[1200px] mx-auto flex justify-between items-center text-[11px] font-medium tracking-[0.1em] text-[#52525B] uppercase">
+          <span>Kunthive Labs © 2026</span>
+          <div className="hidden sm:flex gap-8">
+            <span className="hover:text-white cursor-default transition-colors">Neural reasoning</span>
+            <span className="hover:text-white cursor-default transition-colors">Symbolic logic</span>
+          </div>
+        </div>
+      </footer>
+
     </div>
   );
 }
