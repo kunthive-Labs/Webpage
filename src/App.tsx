@@ -417,8 +417,9 @@ function App() {
         <div className="container-custom flex justify-between items-center text-[11px] font-medium tracking-[0.2em] text-[#52525B] uppercase">
           <span>Kunthive Labs © 2026</span>
           <div className="hidden sm:flex gap-12">
-            <span className="hover:text-white cursor-default transition-colors">Neural reasoning</span>
-            <span className="hover:text-white cursor-default transition-colors">Symbolic logic</span>
+            <span className="hover:text-white cursor-default transition-colors">Saravapos</span>
+            <span className="hover:text-white cursor-default transition-colors">Marga</span>
+            <span className="hover:text-white cursor-default transition-colors">Arthaive</span>
           </div>
         </div>
       </motion.footer>
