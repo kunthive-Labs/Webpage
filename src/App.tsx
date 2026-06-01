@@ -303,14 +303,6 @@ function App() {
                         </li>
                       ))}
                     </ul>
-
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {project.tech.map((item, index) => (
-                        <span key={index} className="px-2 py-1 text-[10px] font-semibold tracking-wider uppercase bg-[#111] border border-white/[0.05] text-[#52525B] rounded-[2px]">
-                          {item}
-                        </span>
-                      ))}
-                    </div>
                   </div>
 
                   <div className="pt-4">
