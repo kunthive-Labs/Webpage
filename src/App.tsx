@@ -330,13 +330,12 @@ function App() {
                 {/* Right Column: Illustration */}
                 <motion.div 
                   variants={fadeIn}
-                  className="h-[300px] md:h-[400px] bg-[#0A0A0A] border border-[#1A1A1A] rounded-[2px] flex items-center justify-center overflow-hidden relative group/illustration"
+                  className="h-[300px] md:h-[400px] flex items-center justify-center relative group/illustration"
                 >
-                  <div className="absolute inset-0 bg-[radial-gradient(#1A1A1A_1px,transparent_1px)] [background-size:24px_24px] opacity-20" />
                   <motion.div 
                     whileHover={{ scale: 1.02 }}
                     transition={{ duration: 0.6, ease: [0.21, 0.45, 0.32, 0.9] }}
-                    className="relative w-full h-full max-w-[80%] max-h-[80%]"
+                    className="relative w-full h-full max-w-[90%] max-h-[90%]"
                   >
                     {project.illustration}
                   </motion.div>
