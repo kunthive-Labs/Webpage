@@ -213,7 +213,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black font-inter overflow-x-hidden">
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black font-inter">
       
       {/* Navigation */}
       <motion.nav 

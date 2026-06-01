@@ -13,13 +13,33 @@
   -webkit-font-smoothing: antialiased;
 }
 
-body {
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
   margin: 0;
+  padding: 0;
   background-color: var(--bg);
   color: var(--text-primary);
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  scrollbar-gutter: stable;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 @layer base {
+  * {
+    border-color: var(--border-subtle);
+  }
+  
   ::selection {
     background-color: #ffffff;
     color: #000000;
