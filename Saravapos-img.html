@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saravapos Hero Illustration</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#050608;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:#888;
+  font-family:Inter,sans-serif;
+}
+
+.wrapper{
+  width:min(1000px,90vw);
+}
+
+svg{
+  width:100%;
+  height:auto;
+}
+
+.line{
+  fill:none;
+  stroke:#6b7280;
+  stroke-width:1;
+  vector-effect:non-scaling-stroke;
+}
+
+.soft{
+  stroke:#374151;
+}
+
+.float{
+  animation:float 6s ease-in-out infinite;
+}
+
+.float2{
+  animation:float 7s ease-in-out infinite;
+}
+
+.float3{
+  animation:float 8s ease-in-out infinite;
+}
+
+.dataflow{
+  stroke-dasharray:8;
+  animation:flow 2s linear infinite;
+}
+
+@keyframes flow{
+  to{
+    stroke-dashoffset:-16;
+  }
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(-10px);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+<svg viewBox="0 0 1000 600">
+
+<!-- LEFT PROFILE -->
+
+<g class="float">
+
+<polygon class="line"
+points="
+140,210
+240,160
+340,210
+240,260
+"/>
+
+<polygon class="line soft"
+points="
+140,210
+140,330
+240,380
+240,260
+"/>
+
+<polygon class="line soft"
+points="
+240,260
+240,380
+340,330
+340,210
+"/>
+
+<polygon class="line"
+points="
+140,330
+240,280
+340,330
+240,380
+"/>
+
+<line class="line soft" x1="170" y1="300" x2="310" y2="300"/>
+<line class="line soft" x1="185" y1="285" x2="295" y2="285"/>
+
+</g>
+
+<!-- CENTER TRANSLATION CORE -->
+
+<g class="float2">
+
+<polygon class="line"
+points="
+430,180
+500,145
+570,180
+500,215
+"/>
+
+<polygon class="line"
+points="
+430,180
+430,290
+500,325
+500,215
+"/>
+
+<polygon class="line"
+points="
+500,215
+500,325
+570,290
+570,180
+"/>
+
+<polygon class="line"
+points="
+430,290
+500,255
+570,290
+500,325
+"/>
+
+<polygon class="line soft"
+points="
+450,205
+500,180
+550,205
+500,230
+"/>
+
+<polygon class="line soft"
+points="
+450,265
+500,240
+550,265
+500,290
+"/>
+
+</g>
+
+<!-- RIGHT PROFILE -->
+
+<g class="float3">
+
+<polygon class="line"
+points="
+660,210
+760,160
+860,210
+760,260
+"/>
+
+<polygon class="line soft"
+points="
+660,210
+660,330
+760,380
+760,260
+"/>
+
+<polygon class="line soft"
+points="
+760,260
+760,380
+860,330
+860,210
+"/>
+
+<polygon class="line"
+points="
+660,330
+760,280
+860,330
+760,380
+"/>
+
+<line class="line soft" x1="690" y1="300" x2="830" y2="300"/>
+<line class="line soft" x1="705" y1="285" x2="815" y2="285"/>
+
+</g>
+
+<!-- CONNECTIONS -->
+
+<line
+class="line dataflow"
+x1="340"
+y1="270"
+x2="430"
+y2="235"
+/>
+
+<line
+class="line dataflow"
+x1="570"
+y1="235"
+x2="660"
+y2="270"
+/>
+
+<!-- PROFILE LABELS -->
+
+<text
+x="240"
+y="430"
+fill="#6b7280"
+text-anchor="middle"
+font-size="16">
+Chess Expert
+</text>
+
+<text
+x="500"
+y="390"
+fill="#6b7280"
+text-anchor="middle"
+font-size="16">
+Saravapos Protocol
+</text>
+
+<text
+x="760"
+y="430"
+fill="#6b7280"
+text-anchor="middle"
+font-size="16">
+Formula 1 Fan
+</text>
+
+<!-- FLOATING PARTICLES -->
+
+<circle cx="385" cy="250" r="2" fill="#6b7280">
+<animate
+attributeName="cx"
+values="350;420;350"
+dur="3s"
+repeatCount="indefinite"/>
+</circle>
+
+<circle cx="615" cy="250" r="2" fill="#6b7280">
+<animate
+attributeName="cx"
+values="580;650;580"
+dur="3s"
+repeatCount="indefinite"/>
+</circle>
+
+</svg>
+
+</div>
+
+</body>
+</html>
