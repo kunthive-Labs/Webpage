@@ -272,7 +272,7 @@ function App() {
             className="section-border first:border-t-0 py-[100px] md:py-[120px]"
           >
             <div className="container-custom">
-              <div className="grid grid-cols-1 lg:grid-cols-[1fr_500px] gap-20 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_600px] gap-20 items-center">
                 
                 {/* Left Column */}
                 <motion.div 
@@ -322,12 +322,12 @@ function App() {
                 {/* Right Column: Illustration */}
                 <motion.div 
                   variants={fadeIn}
-                  className="h-[300px] md:h-[400px] flex items-center justify-center relative group/illustration"
+                  className="h-[400px] md:h-[500px] lg:h-[600px] flex items-center justify-center relative group/illustration"
                 >
                   <motion.div 
                     whileHover={{ scale: 1.02 }}
                     transition={{ duration: 0.6, ease: [0.21, 0.45, 0.32, 0.9] }}
-                    className="relative w-full h-full max-w-[90%] max-h-[90%]"
+                    className="relative w-full h-full"
                   >
                     {project.illustration}
                   </motion.div>
