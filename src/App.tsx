@@ -24,37 +24,112 @@ const DiscordIcon = ({ size = 20 }: { size?: number }) => (
 
 // --- Components: Geometric Illustrations ---
 
-const DiagramOne = () => (
-  <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full opacity-40">
-    <rect x="50" y="50" width="300" height="200" stroke="#333" strokeWidth="1" />
-    <line x1="50" y1="100" x2="350" y2="100" stroke="#333" strokeWidth="1" />
-    <line x1="50" y1="150" x2="350" y2="150" stroke="#333" strokeWidth="1" />
-    <line x1="50" y1="200" x2="350" y2="200" stroke="#333" strokeWidth="1" />
-    <line x1="150" y1="50" x2="150" y2="250" stroke="#333" strokeWidth="1" />
-    <circle cx="250" cy="125" r="40" stroke="#666" strokeWidth="1" strokeDasharray="4 4" />
-    <path d="M150 150L250 125L350 150" stroke="#FFF" strokeWidth="0.5" />
-  </svg>
+const SaravaposIllustration = () => (
+  <div className="w-full h-full flex items-center justify-center p-4">
+    <svg viewBox="0 0 1000 600" className="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <style>{`
+          .line-s { fill: none; stroke: #6b7280; stroke-width: 1; vector-effect: non-scaling-stroke; }
+          .soft-s { stroke: #374151; }
+          .float-s { animation: float-saravapos 6s ease-in-out infinite; }
+          .float2-s { animation: float-saravapos 7s ease-in-out infinite; }
+          .float3-s { animation: float-saravapos 8s ease-in-out infinite; }
+          .dataflow-s { stroke-dasharray: 8; animation: flow-saravapos 2s linear infinite; }
+          @keyframes flow-saravapos { to { stroke-dashoffset: -16; } }
+          @keyframes float-saravapos { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        `}</style>
+      </defs>
+      <g className="float-s">
+        <polygon className="line-s" points="140,210 240,160 340,210 240,260" />
+        <polygon className="line-s soft-s" points="140,210 140,330 240,380 240,260" />
+        <polygon className="line-s soft-s" points="240,260 240,380 340,330 340,210" />
+        <polygon className="line-s" points="140,330 240,280 340,330 240,380" />
+        <line className="line-s soft-s" x1="170" y1="300" x2="310" y2="300" />
+        <line className="line-s soft-s" x1="185" y1="285" x2="295" y2="285" />
+      </g>
+      <g className="float2-s">
+        <polygon className="line-s" points="430,180 500,145 570,180 500,215" />
+        <polygon className="line-s" points="430,180 430,290 500,325 500,215" />
+        <polygon className="line-s" points="500,215 500,325 570,290 570,180" />
+        <polygon className="line-s" points="430,290 500,255 570,290 500,325" />
+        <polygon className="line-s soft-s" points="450,205 500,180 550,205 500,230" />
+        <polygon className="line-s soft-s" points="450,265 500,240 550,265 500,290" />
+      </g>
+      <g className="float3-s">
+        <polygon className="line-s" points="660,210 760,160 860,210 760,260" />
+        <polygon className="line-s soft-s" points="660,210 660,330 760,380 760,260" />
+        <polygon className="line-s soft-s" points="760,260 760,380 860,330 860,210" />
+        <polygon className="line-s" points="660,330 760,280 860,330 760,380" />
+        <line className="line-s soft-s" x1="690" y1="300" x2="830" y2="300" />
+        <line className="line-s soft-s" x1="705" y1="285" x2="815" y2="285" />
+      </g>
+      <line className="line-s dataflow-s" x1="340" y1="270" x2="430" y2="235" />
+      <line className="line-s dataflow-s" x1="570" y1="235" x2="660" y2="270" />
+      <text x="240" y="430" fill="#6b7280" textAnchor="middle" fontSize="16">Chess Expert</text>
+      <text x="500" y="390" fill="#6b7280" textAnchor="middle" fontSize="16">Saravapos Protocol</text>
+      <text x="760" y="430" fill="#6b7280" textAnchor="middle" fontSize="16">Formula 1 Fan</text>
+      <circle cx="385" cy="250" r="2" fill="#6b7280">
+        <animate attributeName="cx" values="350;420;350" dur="3s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="615" cy="250" r="2" fill="#6b7280">
+        <animate attributeName="cx" values="580;650;580" dur="3s" repeatCount="indefinite" />
+      </circle>
+    </svg>
+  </div>
 );
 
-const DiagramTwo = () => (
-  <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full opacity-40">
-    <circle cx="200" cy="150" r="100" stroke="#333" strokeWidth="1" />
-    <circle cx="200" cy="150" r="70" stroke="#444" strokeWidth="1" />
-    <circle cx="200" cy="150" r="40" stroke="#666" strokeWidth="1" />
-    <line x1="200" y1="50" x2="200" y2="250" stroke="#333" strokeWidth="1" />
-    <line x1="100" y1="150" x2="300" y2="150" stroke="#333" strokeWidth="1" />
-    <rect x="180" y="130" width="40" height="40" stroke="#FFF" strokeWidth="0.5" transform="rotate(45 200 150)" />
-  </svg>
+const MargaIllustration = () => (
+  <div className="w-full h-full flex items-center justify-center p-8">
+    <svg viewBox="0 0 1200 900" className="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <style>{`
+          .wire-m{fill:none;stroke:#52525b;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;}
+          .soft-m{opacity:.35;}
+        `}</style>
+      </defs>
+      <polygon className="wire-m" points="180,180 250,140 320,180 250,220" />
+      <polygon className="wire-m" points="180,180 180,280 250,320 250,220" />
+      <polygon className="wire-m" points="250,220 250,320 320,280 320,180" />
+      <polygon className="wire-m" points="530,90 600,50 670,90 600,130" />
+      <polygon className="wire-m" points="530,90 530,190 600,230 600,130" />
+      <polygon className="wire-m" points="600,130 600,230 670,190 670,90" />
+      <polygon className="wire-m" points="880,180 950,140 1020,180 950,220" />
+      <polygon className="wire-m" points="880,180 880,280 950,320 950,220" />
+      <polygon className="wire-m" points="950,220 950,320 1020,280 1020,180" />
+      <polygon className="wire-m" points="480,380 600,310 720,380 600,450" />
+      <polygon className="wire-m" points="480,380 480,520 600,590 600,450" />
+      <polygon className="wire-m" points="600,450 600,590 720,520 720,380" />
+      <path className="wire-m" d="M250 300 C330 340 420 360 480 430" />
+      <path className="wire-m" d="M600 230 C600 280 600 320 600 380" />
+      <path className="wire-m" d="M950 300 C870 340 780 360 720 430" />
+      <rect x="420" y="700" width="360" height="140" rx="12" className="wire-m" />
+      <rect x="440" y="720" width="320" height="100" rx="8" className="wire-m" />
+    </svg>
+  </div>
 );
 
-const DiagramThree = () => (
-  <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full opacity-40">
-    <path d="M50 250L150 50L250 250L350 50" stroke="#333" strokeWidth="1" />
-    <rect x="140" y="40" width="20" height="20" stroke="#FFF" strokeWidth="1" />
-    <rect x="240" y="240" width="20" height="20" stroke="#FFF" strokeWidth="1" />
-    <line x1="50" y1="50" x2="350" y2="250" stroke="#222" strokeWidth="1" />
-    <line x1="50" y1="250" x2="350" y2="50" stroke="#222" strokeWidth="1" />
-  </svg>
+const ArthaiveIllustration = () => (
+  <div className="w-full h-full flex items-center justify-center">
+    <svg viewBox="0 0 1200 900" className="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <style>{`
+          .wire-a{stroke:#52525b;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;fill:none;}
+        `}</style>
+      </defs>
+      <polygon className="wire-a" points="180,170 250,130 320,170 250,210"/>
+      <polygon className="wire-a" points="180,170 180,260 250,300 250,210"/>
+      <polygon className="wire-a" points="250,210 250,300 320,260 320,170"/>
+      <polygon className="wire-a" points="530,90 600,50 670,90 600,130"/>
+      <polygon className="wire-a" points="530,90 530,180 600,220 600,130"/>
+      <polygon className="wire-a" points="600,130 600,220 670,180 670,90"/>
+      <polygon className="wire-a" points="880,170 950,130 1020,170 950,210"/>
+      <polygon className="wire-a" points="880,170 880,260 950,300 950,210"/>
+      <polygon className="wire-a" points="950,210 950,300 1020,260 1020,170"/>
+      <polygon className="wire-a" points="470,350 600,280 730,350 600,420"/>
+      <polygon className="wire-a" points="470,350 470,500 600,570 600,420"/>
+      <polygon className="wire-a" points="600,420 600,570 730,500 730,350"/>
+    </svg>
+  </div>
 );
 
 // --- Data ---
@@ -62,34 +137,43 @@ const DiagramThree = () => (
 const projects = [
   {
     id: "01",
-    title: "Neuro-Symbolic API",
-    description: "A specialized bridge for integrating large language models with deterministic symbolic reasoning. Designed for mission-critical AI applications requiring zero-shot reliability.",
-    status: "Production",
-    github: "https://github.com/Kunthive-Labs/neuro-symbolic-api",
-    illustration: <DiagramOne />
+    title: "Saravapos",
+    tagline: "An open protocol for worldview-aware communication.",
+    description: "Saravapos translates ideas between different mental models while preserving factual meaning. It adapts explanations to match a person's expertise, analogies, and cognitive style.",
+    highlights: ["Protocol-first architecture", "Portable YAML persona profiles", "Multi-provider LLM support", "Local-first ownership"],
+    tech: ["TypeScript", "Node.js", "Anthropic", "Ollama"],
+    status: "Alpha",
+    github: "https://github.com/Kunthive-Labs/saravapos",
+    illustration: <SaravaposIllustration />
   },
   {
     id: "02",
-    title: "Vision-Language Embeddings",
-    description: "Multimodal embedding models optimized for edge device inference. Achieving state-of-the-art retrieval performance across diverse visual-textual datasets.",
-    status: "Alpha",
-    github: "https://github.com/Kunthive-Labs/vision-embeddings",
-    illustration: <DiagramTwo />
+    title: "Marga",
+    tagline: "Terminal-native multi-network realtime chat.",
+    description: "Marga unifies multiple communication networks into a single terminal experience. Users interact through one consistent TUI while adapters handle Discord and Matrix.",
+    highlights: ["Unified event stream architecture", "Matrix direct integration", "Terminal-first UX", "Pluggable network adapters"],
+    tech: ["Go", "Bubble Tea", "Matrix", "Discord"],
+    status: "Active Development",
+    github: "https://github.com/Kunthive-Labs/marga",
+    illustration: <MargaIllustration />
   },
   {
     id: "03",
-    title: "Autonomous Agent Core",
-    description: "The architectural foundation for long-context autonomous agents. Featuring hierarchical goal decomposition and persistent state management.",
-    status: "Experimental",
-    github: "https://github.com/Kunthive-Labs/agent-core",
-    illustration: <DiagramThree />
+    title: "Arthaive",
+    tagline: "India's open startup funding intelligence platform.",
+    description: "Arthaive is a free, source-backed platform tracking startup funding across India. Every funding record is verified, structured, and linked to original sources.",
+    highlights: ["1,600+ verified funding records", "Startup and investor intelligence", "Public REST API", "AI-powered trend summaries"],
+    tech: ["Next.js", "TypeScript", "Supabase", "Python"],
+    status: "Live",
+    github: "https://github.com/Kunthive-Labs/arthaive",
+    illustration: <ArthaiveIllustration />
   }
 ];
 
 // --- Animation Variants ---
 
 const fadeIn: Variants = {
-  hidden: { opacity: 0, y: 10 },
+  hidden: { opacity: 0, y: 20 },
   visible: { 
     opacity: 1, 
     y: 0,
@@ -97,8 +181,25 @@ const fadeIn: Variants = {
   }
 };
 
+const sectionFade: Variants = {
+  hidden: { opacity: 0 },
+  visible: { 
+    opacity: 1,
+    transition: { duration: 1.2, ease: [0.21, 0.45, 0.32, 0.9] }
+  }
+};
+
+const navFade: Variants = {
+  hidden: { y: -20, opacity: 0 },
+  visible: { 
+    y: 0, 
+    opacity: 1,
+    transition: { duration: 0.8, delay: 0.2, ease: [0.21, 0.45, 0.32, 0.9] }
+  }
+};
+
 const stagger: Variants = {
-  visible: { transition: { staggerChildren: 0.1 } }
+  visible: { transition: { staggerChildren: 0.15 } }
 };
 
 // --- Main Component ---
@@ -112,10 +213,15 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black font-inter">
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black font-inter overflow-x-hidden">
       
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 w-full z-50 py-2 px-6 bg-[#050505]/80 backdrop-blur-md border-b border-white/[0.05]">
+      <motion.nav 
+        initial="hidden"
+        animate="visible"
+        variants={navFade}
+        className="fixed top-0 left-0 w-full z-50 py-2 px-6 bg-[#050505]/80 backdrop-blur-md border-b border-white/[0.05]"
+      >
         <div className="container-custom flex justify-between items-center">
           <button onClick={() => scrollTo('home')} className="cursor-pointer hover:opacity-80 transition-opacity flex items-center">
             <img src={logo} alt="Kunthive Labs" className="h-16 w-auto invert" />
@@ -126,7 +232,7 @@ function App() {
             <button onClick={() => scrollTo('collaborate')} className="hover:text-white transition-colors cursor-pointer">Collaborate</button>
           </div>
         </div>
-      </nav>
+      </motion.nav>
 
       {/* Hero Section */}
       <section id="home" className="min-h-screen flex flex-col justify-center pt-32 pb-24">
@@ -157,15 +263,19 @@ function App() {
       {/* Projects Section */}
       <section id="labs" className="section-border">
         {projects.map((project) => (
-          <div key={project.id} className="section-border first:border-t-0 py-[100px] md:py-[120px]">
+          <motion.div 
+            key={project.id} 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
+            variants={sectionFade}
+            className="section-border first:border-t-0 py-[100px] md:py-[120px]"
+          >
             <div className="container-custom">
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_500px] gap-20 items-center">
                 
                 {/* Left Column */}
                 <motion.div 
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-100px" }}
                   variants={fadeIn}
                   className="space-y-10"
                 >
@@ -176,10 +286,31 @@ function App() {
                   </div>
                   
                   <div className="space-y-6">
-                    <h3 className="text-3xl md:text-4xl font-semibold tracking-tight">{project.title}</h3>
+                    <div className="space-y-2">
+                      <h3 className="text-3xl md:text-4xl font-semibold tracking-tight">{project.title}</h3>
+                      <p className="text-sm text-[#52525B] font-medium uppercase tracking-wider">{project.tagline}</p>
+                    </div>
+                    
                     <p className="text-lg text-[#A1A1AA] leading-relaxed font-normal max-w-[540px]">
                       {project.description}
                     </p>
+
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-[#71717A]">
+                      {project.highlights.map((highlight, index) => (
+                        <li key={index} className="flex items-center gap-2">
+                          <div className="w-1 h-1 bg-[#3F3F46] rounded-full" />
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap gap-2 pt-2">
+                      {project.tech.map((item, index) => (
+                        <span key={index} className="px-2 py-1 text-[10px] font-semibold tracking-wider uppercase bg-[#111] border border-white/[0.05] text-[#52525B] rounded-[2px]">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="pt-4">
@@ -190,7 +321,7 @@ function App() {
                       className="group inline-flex items-center gap-3 text-sm font-medium text-white transition-all"
                     >
                       <Github size={18} className="text-[#A1A1AA] group-hover:text-white transition-colors" />
-                      <span className="link-underline">View Repository</span>
+                      <span className="link-underline">View Project</span>
                       <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                     </a>
                   </div>
@@ -198,20 +329,21 @@ function App() {
 
                 {/* Right Column: Illustration */}
                 <motion.div 
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 1.2, delay: 0.2 }}
-                  className="h-[300px] md:h-[400px] bg-[#0A0A0A] border border-[#1A1A1A] rounded-[2px] flex items-center justify-center overflow-hidden relative"
+                  variants={fadeIn}
+                  className="h-[300px] md:h-[400px] bg-[#0A0A0A] border border-[#1A1A1A] rounded-[2px] flex items-center justify-center overflow-hidden relative group/illustration"
                 >
                   <div className="absolute inset-0 bg-[radial-gradient(#1A1A1A_1px,transparent_1px)] [background-size:24px_24px] opacity-20" />
-                  <div className="relative w-full h-full max-w-[80%] max-h-[80%]">
+                  <motion.div 
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.6, ease: [0.21, 0.45, 0.32, 0.9] }}
+                    className="relative w-full h-full max-w-[80%] max-h-[80%]"
+                  >
                     {project.illustration}
-                  </div>
+                  </motion.div>
                 </motion.div>
               </div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </section>
 
@@ -221,7 +353,7 @@ function App() {
           <motion.div 
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-100px" }}
             variants={stagger}
             className="space-y-16 max-w-[800px] mx-auto"
           >
@@ -276,7 +408,13 @@ function App() {
       </section>
 
       {/* Minimal Footer */}
-      <footer className="section-border py-12">
+      <motion.footer 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeIn}
+        className="section-border py-12"
+      >
         <div className="container-custom flex justify-between items-center text-[11px] font-medium tracking-[0.2em] text-[#52525B] uppercase">
           <span>Kunthive Labs © 2026</span>
           <div className="hidden sm:flex gap-12">
@@ -284,7 +422,7 @@ function App() {
             <span className="hover:text-white cursor-default transition-colors">Symbolic logic</span>
           </div>
         </div>
-      </footer>
+      </motion.footer>
 
     </div>
   );
