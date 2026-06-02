@@ -173,11 +173,11 @@ const projects = [
 // --- Animation Variants ---
 
 const fadeIn: Variants = {
-  hidden: { opacity: 0, y: 15 },
+  hidden: { opacity: 0, y: 10 },
   visible: { 
     opacity: 1, 
     y: 0,
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
   }
 };
 
@@ -267,7 +267,7 @@ function App() {
             key={project.id} 
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
+            viewport={{ once: false, margin: "-10% 0px -10% 0px" }}
             variants={sectionFade}
             className="section-border first:border-t-0 py-[100px] md:py-[120px]"
           >
@@ -344,7 +344,7 @@ function App() {
           <motion.div 
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: false, margin: "-100px" }}
             variants={stagger}
             className="space-y-16 max-w-[800px] mx-auto"
           >
@@ -404,7 +404,7 @@ function App() {
       <motion.footer 
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true }}
+        viewport={{ once: false }}
         variants={fadeIn}
         className="section-border py-12"
       >
