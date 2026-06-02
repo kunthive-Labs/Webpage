@@ -318,6 +318,7 @@ function App() {
         {projects.map((project) => (
           <motion.div 
             key={project.id} 
+            id={project.title.toLowerCase()}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: false, margin: "-10% 0px -10% 0px" }}
@@ -464,9 +465,15 @@ function App() {
         <div className="container-custom flex justify-between items-center text-[11px] font-medium tracking-[0.2em] text-[#52525B] uppercase">
           <span>Kunthive Labs © 2026</span>
           <div className="hidden sm:flex gap-12">
-            <span className="hover:text-white cursor-default transition-colors">Saravapos</span>
-            <span className="hover:text-white cursor-default transition-colors">Marga</span>
-            <span className="hover:text-white cursor-default transition-colors">Arthaive</span>
+            {projects.map((project) => (
+              <button 
+                key={project.id}
+                onClick={() => scrollTo(project.title.toLowerCase())}
+                className="hover:text-white cursor-pointer transition-colors"
+              >
+                {project.title}
+              </button>
+            ))}
           </div>
         </div>
       </motion.footer>
