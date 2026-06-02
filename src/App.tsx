@@ -273,9 +273,9 @@ function App() {
         initial="hidden"
         animate="visible"
         variants={navFade}
-        className="fixed top-0 left-0 w-full z-50 py-2 px-6 bg-[#050505]/80 backdrop-blur-md border-b border-white/[0.05]"
+        className="fixed top-0 left-0 w-full z-50 py-2 px-6 bg-[#050505]/95 border-b border-white/[0.05] pointer-events-none"
       >
-        <div className="container-custom flex justify-between items-center">
+        <div className="container-custom flex justify-between items-center pointer-events-auto">
           <button onClick={() => scrollTo('home')} className="cursor-pointer hover:opacity-80 transition-opacity flex items-center">
             <img src={logo} alt="Kunthive Labs" className="h-16 w-auto invert" />
           </button>

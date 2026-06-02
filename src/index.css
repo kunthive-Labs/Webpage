@@ -6,11 +6,6 @@
   --text-primary: #FFFFFF;
   --text-secondary: #A1A1AA;
   --border-subtle: rgba(255, 255, 255, 0.06);
-  
-  background-color: var(--bg);
-  color: var(--text-primary);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
 }
 
 *, *::before, *::after {
@@ -18,10 +13,9 @@
 }
 
 html, body {
-  margin: 0;
-  padding: 0;
   background-color: var(--bg);
   color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 #root {
