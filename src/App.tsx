@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import logo from './assets/klab-logo.png';
 
@@ -258,6 +259,16 @@ const stagger: Variants = {
 // --- Main Component ---
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Artificial delay to ensure a smooth transition even on fast connections
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, []);
+
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -268,215 +279,251 @@ function App() {
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black font-inter">
       
-      {/* Navigation */}
-      <motion.nav 
-        initial="hidden"
-        animate="visible"
-        variants={navFade}
-        className="fixed top-0 left-0 w-full z-50 py-2 px-6 bg-[#050505]/95 border-b border-white/[0.05] pointer-events-none"
-      >
-        <div className="container-custom flex justify-between items-center pointer-events-auto">
-          <button onClick={() => scrollTo('home')} className="cursor-pointer hover:opacity-80 transition-opacity flex items-center">
-            <img src={logo} alt="Kunthive Labs" className="h-16 w-auto invert" />
-          </button>
-          <div className="flex items-center gap-12 text-[15px] font-medium text-[#A1A1AA]">
-            <button onClick={() => scrollTo('home')} className="hover:text-white transition-colors cursor-pointer">Home</button>
-            <button onClick={() => scrollTo('labs')} className="hover:text-white transition-colors cursor-pointer">Lab</button>
-            <button onClick={() => scrollTo('collaborate')} className="hover:text-white transition-colors cursor-pointer">Collaborate</button>
-          </div>
-        </div>
-      </motion.nav>
-
-      {/* Hero Section */}
-      <section id="home" className="min-h-screen flex flex-col justify-center pt-32 pb-24">
-        <div className="container-custom">
-          <motion.div 
-            initial="hidden"
-            animate="visible"
-            variants={stagger}
-            className="space-y-10"
+      <AnimatePresence mode="wait">
+        {isLoading ? (
+          <motion.div
+            key="loader"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#050505]"
           >
-            <motion.h1 
-              variants={fadeIn}
-              className="hero-heading font-bold text-white max-w-[1100px] tracking-[-0.04em]"
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-center gap-6"
             >
-              Building the future of intelligent software.
-            </motion.h1>
-            
-            <motion.p 
-              variants={fadeIn}
-              className="text-xl md:text-2xl text-[#A1A1AA] font-normal leading-relaxed max-w-[720px]"
-            >
-              Kunthive Labs is an AI research and product collective. We build high-performance systems that bridge the gap between neural reasoning and symbolic logic.
-            </motion.p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="labs" className="section-border">
-        {projects.map((project) => (
-          <motion.div 
-            key={project.id} 
-            id={project.title.toLowerCase()}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, margin: "-10% 0px -10% 0px" }}
-            variants={sectionFade}
-            className="section-border first:border-t-0 py-[100px] md:py-[120px]"
-          >
-            <div className="container-custom">
-              <div className="grid grid-cols-1 lg:grid-cols-[1fr_600px] gap-20 items-center">
-                
-                {/* Left Column */}
+              <img src={logo} alt="Loading" className="h-20 w-auto invert opacity-80" />
+              <div className="h-[1px] w-12 bg-white/10 overflow-hidden relative">
                 <motion.div 
+                  initial={{ x: "-100%" }}
+                  animate={{ x: "100%" }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute inset-0 bg-white/40"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="content"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {/* Navigation */}
+            <motion.nav 
+              initial="hidden"
+              animate="visible"
+              variants={navFade}
+              className="fixed top-0 left-0 w-full z-50 py-2 px-6 bg-[#050505]/95 border-b border-white/[0.05] pointer-events-none"
+            >
+              <div className="container-custom flex justify-between items-center pointer-events-auto">
+                <button onClick={() => scrollTo('home')} className="cursor-pointer hover:opacity-80 transition-opacity flex items-center">
+                  <img src={logo} alt="Kunthive Labs" className="h-16 w-auto invert" />
+                </button>
+                <div className="flex items-center gap-12 text-[15px] font-medium text-[#A1A1AA]">
+                  <button onClick={() => scrollTo('home')} className="hover:text-white transition-colors cursor-pointer">Home</button>
+                  <button onClick={() => scrollTo('labs')} className="hover:text-white transition-colors cursor-pointer">Lab</button>
+                  <button onClick={() => scrollTo('collaborate')} className="hover:text-white transition-colors cursor-pointer">Collaborate</button>
+                </div>
+              </div>
+            </motion.nav>
+
+            {/* Hero Section */}
+            <section id="home" className="min-h-screen flex flex-col justify-center pt-32 pb-24">
+              <div className="container-custom">
+                <motion.div 
+                  initial="hidden"
+                  animate="visible"
                   variants={stagger}
                   className="space-y-10"
                 >
-                  <motion.div variants={fadeIn} className="flex items-center gap-4 text-xs font-medium tracking-[0.2em] text-[#52525B] uppercase">
-                    <span>{project.id}</span>
-                    <div className="w-1 h-1 bg-[#27272A] rounded-full" />
-                    <span>{project.status}</span>
-                  </motion.div>
+                  <motion.h1 
+                    variants={fadeIn}
+                    className="hero-heading font-bold text-white max-w-[1100px] tracking-[-0.04em]"
+                  >
+                    Building the future of intelligent software.
+                  </motion.h1>
                   
-                  <div className="space-y-6">
-                    <div className="space-y-2">
-                      <motion.h3 variants={fadeIn} className="text-3xl md:text-4xl font-semibold tracking-tight">{project.title}</motion.h3>
-                      <motion.p variants={fadeIn} className="text-sm text-[#52525B] font-medium uppercase tracking-wider">{project.tagline}</motion.p>
+                  <motion.p 
+                    variants={fadeIn}
+                    className="text-xl md:text-2xl text-[#A1A1AA] font-normal leading-relaxed max-w-[720px]"
+                  >
+                    Kunthive Labs is an AI research and product collective. We build high-performance systems that bridge the gap between neural reasoning and symbolic logic.
+                  </motion.p>
+                </motion.div>
+              </div>
+            </section>
+
+            {/* Projects Section */}
+            <section id="labs" className="section-border">
+              {projects.map((project) => (
+                <motion.div 
+                  key={project.id} 
+                  id={project.title.toLowerCase()}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: false, margin: "-10% 0px -10% 0px" }}
+                  variants={sectionFade}
+                  className="section-border first:border-t-0 py-[100px] md:py-[120px]"
+                >
+                  <div className="container-custom">
+                    <div className="grid grid-cols-1 lg:grid-cols-[1fr_600px] gap-20 items-center">
+                      
+                      {/* Left Column */}
+                      <motion.div 
+                        variants={stagger}
+                        className="space-y-10"
+                      >
+                        <motion.div variants={fadeIn} className="flex items-center gap-4 text-xs font-medium tracking-[0.2em] text-[#52525B] uppercase">
+                          <span>{project.id}</span>
+                          <div className="w-1 h-1 bg-[#27272A] rounded-full" />
+                          <span>{project.status}</span>
+                        </motion.div>
+                        
+                        <div className="space-y-6">
+                          <div className="space-y-2">
+                            <motion.h3 variants={fadeIn} className="text-3xl md:text-4xl font-semibold tracking-tight">{project.title}</motion.h3>
+                            <motion.p variants={fadeIn} className="text-sm text-[#52525B] font-medium uppercase tracking-wider">{project.tagline}</motion.p>
+                          </div>
+                          
+                          <motion.p variants={fadeIn} className="text-lg text-[#A1A1AA] leading-relaxed font-normal max-w-[540px]">
+                            {project.description}
+                          </motion.p>
+
+                          <motion.ul variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-[#71717A]">
+                            {project.highlights.map((highlight, index) => (
+                              <motion.li key={index} variants={fadeIn} className="flex items-center gap-2">
+                                <div className="w-1 h-1 bg-[#3F3F46] rounded-full" />
+                                {highlight}
+                              </motion.li>
+                            ))}
+                          </motion.ul>
+                        </div>
+
+                        <motion.div variants={fadeIn} className="pt-4">
+                          <a 
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group inline-flex items-center gap-3 text-sm font-medium text-white transition-all"
+                          >
+                            <Github size={18} className="text-[#A1A1AA] group-hover:text-white transition-colors" />
+                            <span className="link-underline">View Project</span>
+                            <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                          </a>
+                        </motion.div>
+                      </motion.div>
+
+                      {/* Right Column: Illustration */}
+                      <motion.div 
+                        variants={fadeIn}
+                        className="h-[400px] md:h-[500px] lg:h-[600px] flex items-center justify-center relative group/illustration"
+                      >
+                        <motion.div 
+                          whileHover={{ scale: 1.02 }}
+                          transition={{ duration: 0.6, ease: [0.21, 0.45, 0.32, 0.9] }}
+                          className="relative w-full h-full"
+                        >
+                          {project.illustration}
+                        </motion.div>
+                      </motion.div>
                     </div>
-                    
-                    <motion.p variants={fadeIn} className="text-lg text-[#A1A1AA] leading-relaxed font-normal max-w-[540px]">
-                      {project.description}
-                    </motion.p>
-
-                    <motion.ul variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-[#71717A]">
-                      {project.highlights.map((highlight, index) => (
-                        <motion.li key={index} variants={fadeIn} className="flex items-center gap-2">
-                          <div className="w-1 h-1 bg-[#3F3F46] rounded-full" />
-                          {highlight}
-                        </motion.li>
-                      ))}
-                    </motion.ul>
                   </div>
+                </motion.div>
+              ))}
+            </section>
 
-                  <motion.div variants={fadeIn} className="pt-4">
+            {/* Collaborate Section */}
+            <section id="collaborate" className="section-border py-48 md:py-64">
+              <div className="container-custom text-center">
+                <motion.div 
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: false, margin: "-100px" }}
+                  variants={stagger}
+                  className="space-y-16 max-w-[800px] mx-auto"
+                >
+                  <motion.h2 
+                    variants={fadeIn}
+                    className="text-4xl md:text-6xl font-bold tracking-tight text-white"
+                  >
+                    Build with us.
+                  </motion.h2>
+                  
+                  <motion.p 
+                    variants={fadeIn}
+                    className="text-xl md:text-2xl text-[#A1A1AA] leading-relaxed font-normal"
+                  >
+                    We are actively seeking collaborators for open-source AI initiatives, research explorations, and experimental tool development. 
+                  </motion.p>
+
+                  <motion.div 
+                    variants={fadeIn}
+                    className="flex justify-center gap-12 sm:gap-20 pt-8"
+                  >
                     <a 
-                      href={project.github}
+                      href="https://github.com/kunthive-Labs"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-3 text-sm font-medium text-white transition-all"
+                      className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
+                      aria-label="GitHub"
                     >
-                      <Github size={18} className="text-[#A1A1AA] group-hover:text-white transition-colors" />
-                      <span className="link-underline">View Project</span>
-                      <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                      <Github size={32} />
+                    </a>
+
+                    <a 
+                      href="https://mail.google.com/mail/?view=cm&fs=1&to=kunthive@gmail.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
+                      aria-label="Email"
+                    >
+                      <Mail size={32} />
+                    </a>
+                    
+                    <a 
+                      href="https://discord.gg/kunthive" // Placeholder link
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
+                      aria-label="Discord"
+                    >
+                      <DiscordIcon size={32} />
                     </a>
                   </motion.div>
                 </motion.div>
-
-                {/* Right Column: Illustration */}
-                <motion.div 
-                  variants={fadeIn}
-                  className="h-[400px] md:h-[500px] lg:h-[600px] flex items-center justify-center relative group/illustration"
-                >
-                  <motion.div 
-                    whileHover={{ scale: 1.02 }}
-                    transition={{ duration: 0.6, ease: [0.21, 0.45, 0.32, 0.9] }}
-                    className="relative w-full h-full"
-                  >
-                    {project.illustration}
-                  </motion.div>
-                </motion.div>
               </div>
-            </div>
+            </section>
+
+            {/* Minimal Footer */}
+            <motion.footer 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false }}
+              variants={fadeIn}
+              className="section-border py-12"
+            >
+              <div className="container-custom flex justify-between items-center text-[11px] font-medium tracking-[0.2em] text-[#52525B] uppercase">
+                <span>Kunthive Labs © 2026</span>
+                <div className="hidden sm:flex gap-12">
+                  {projects.map((project) => (
+                    <button 
+                      key={project.id}
+                      onClick={() => scrollTo(project.title.toLowerCase())}
+                      className="hover:text-white cursor-pointer transition-colors"
+                    >
+                      {project.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </motion.footer>
           </motion.div>
-        ))}
-      </section>
-
-      {/* Collaborate Section */}
-      <section id="collaborate" className="section-border py-48 md:py-64">
-        <div className="container-custom text-center">
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, margin: "-100px" }}
-            variants={stagger}
-            className="space-y-16 max-w-[800px] mx-auto"
-          >
-            <motion.h2 
-              variants={fadeIn}
-              className="text-4xl md:text-6xl font-bold tracking-tight text-white"
-            >
-              Build with us.
-            </motion.h2>
-            
-            <motion.p 
-              variants={fadeIn}
-              className="text-xl md:text-2xl text-[#A1A1AA] leading-relaxed font-normal"
-            >
-              We are actively seeking collaborators for open-source AI initiatives, research explorations, and experimental tool development. 
-            </motion.p>
-
-            <motion.div 
-              variants={fadeIn}
-              className="flex justify-center gap-12 sm:gap-20 pt-8"
-            >
-              <a 
-                href="https://github.com/kunthive-Labs"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
-                aria-label="GitHub"
-              >
-                <Github size={32} />
-              </a>
-
-              <a 
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=kunthive@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
-                aria-label="Email"
-              >
-                <Mail size={32} />
-              </a>
-              
-              <a 
-                href="https://discord.gg/kunthive" // Placeholder link
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
-                aria-label="Discord"
-              >
-                <DiscordIcon size={32} />
-              </a>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Minimal Footer */}
-      <motion.footer 
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: false }}
-        variants={fadeIn}
-        className="section-border py-12"
-      >
-        <div className="container-custom flex justify-between items-center text-[11px] font-medium tracking-[0.2em] text-[#52525B] uppercase">
-          <span>Kunthive Labs © 2026</span>
-          <div className="hidden sm:flex gap-12">
-            {projects.map((project) => (
-              <button 
-                key={project.id}
-                onClick={() => scrollTo(project.title.toLowerCase())}
-                className="hover:text-white cursor-pointer transition-colors"
-              >
-                {project.title}
-              </button>
-            ))}
-          </div>
-        </div>
-      </motion.footer>
+        )}
+      </AnimatePresence>
 
     </div>
   );
