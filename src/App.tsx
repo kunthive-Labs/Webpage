@@ -173,11 +173,11 @@ const projects = [
 // --- Animation Variants ---
 
 const fadeIn: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 15 },
   visible: { 
     opacity: 1, 
     y: 0,
-    transition: { duration: 0.8, ease: [0.21, 0.45, 0.32, 0.9] }
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
   }
 };
 
@@ -185,7 +185,7 @@ const sectionFade: Variants = {
   hidden: { opacity: 0 },
   visible: { 
     opacity: 1,
-    transition: { duration: 1.2, ease: [0.21, 0.45, 0.32, 0.9] }
+    transition: { duration: 1, ease: [0.22, 1, 0.36, 1] }
   }
 };
 
@@ -276,36 +276,36 @@ function App() {
                 
                 {/* Left Column */}
                 <motion.div 
-                  variants={fadeIn}
+                  variants={stagger}
                   className="space-y-10"
                 >
-                  <div className="flex items-center gap-4 text-xs font-medium tracking-[0.2em] text-[#52525B] uppercase">
+                  <motion.div variants={fadeIn} className="flex items-center gap-4 text-xs font-medium tracking-[0.2em] text-[#52525B] uppercase">
                     <span>{project.id}</span>
                     <div className="w-1 h-1 bg-[#27272A] rounded-full" />
                     <span>{project.status}</span>
-                  </div>
+                  </motion.div>
                   
                   <div className="space-y-6">
                     <div className="space-y-2">
-                      <h3 className="text-3xl md:text-4xl font-semibold tracking-tight">{project.title}</h3>
-                      <p className="text-sm text-[#52525B] font-medium uppercase tracking-wider">{project.tagline}</p>
+                      <motion.h3 variants={fadeIn} className="text-3xl md:text-4xl font-semibold tracking-tight">{project.title}</motion.h3>
+                      <motion.p variants={fadeIn} className="text-sm text-[#52525B] font-medium uppercase tracking-wider">{project.tagline}</motion.p>
                     </div>
                     
-                    <p className="text-lg text-[#A1A1AA] leading-relaxed font-normal max-w-[540px]">
+                    <motion.p variants={fadeIn} className="text-lg text-[#A1A1AA] leading-relaxed font-normal max-w-[540px]">
                       {project.description}
-                    </p>
+                    </motion.p>
 
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-[#71717A]">
+                    <motion.ul variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-[#71717A]">
                       {project.highlights.map((highlight, index) => (
-                        <li key={index} className="flex items-center gap-2">
+                        <motion.li key={index} variants={fadeIn} className="flex items-center gap-2">
                           <div className="w-1 h-1 bg-[#3F3F46] rounded-full" />
                           {highlight}
-                        </li>
+                        </motion.li>
                       ))}
-                    </ul>
+                    </motion.ul>
                   </div>
 
-                  <div className="pt-4">
+                  <motion.div variants={fadeIn} className="pt-4">
                     <a 
                       href={project.github}
                       target="_blank"
@@ -316,7 +316,7 @@ function App() {
                       <span className="link-underline">View Project</span>
                       <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                     </a>
-                  </div>
+                  </motion.div>
                 </motion.div>
 
                 {/* Right Column: Illustration */}
