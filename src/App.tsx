@@ -323,7 +323,7 @@ function App() {
                 <button onClick={() => scrollTo('home')} className="cursor-pointer hover:opacity-80 transition-opacity flex items-center">
                   <img src={logo} alt="Kunthive Labs" className="h-16 w-auto invert" />
                 </button>
-                <div className="flex items-center gap-12 text-[15px] font-medium text-[#A1A1AA]">
+                <div className="flex items-center gap-12 text-[17px] font-semibold text-[#A1A1AA]">
                   <button onClick={() => scrollTo('home')} className="hover:text-white transition-colors cursor-pointer">Home</button>
                   <button onClick={() => scrollTo('labs')} className="hover:text-white transition-colors cursor-pointer">Lab</button>
                   <button onClick={() => scrollTo('collaborate')} className="hover:text-white transition-colors cursor-pointer">Collaborate</button>
