@@ -38,15 +38,28 @@ html, body {
   max-width: 1280px;
   width: 100%;
   margin: 0 auto;
-  padding-left: 32px;
-  padding-right: 32px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .container-custom {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
 }
 
 /* Typography Clamping */
 .hero-heading {
-  font-size: clamp(48px, 8vw, 110px);
-  line-height: 0.95;
+  font-size: clamp(40px, 10vw, 110px);
+  line-height: 1;
   letter-spacing: -0.04em;
+}
+
+@media (min-width: 768px) {
+  .hero-heading {
+    line-height: 0.95;
+  }
 }
 
 /* Link Underline Animation */

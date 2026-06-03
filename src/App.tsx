@@ -76,6 +76,43 @@ const DiscordIcon = ({ size = 20 }: { size?: number }) => (
   </svg>
 );
 
+const Menu = ({ size = 24, className = "" }: { size?: number, className?: string }) => (
+  <svg 
+    xmlns="http://www.w3.org/2000/svg" 
+    width={size} 
+    height={size} 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="currentColor" 
+    strokeWidth="2" 
+    strokeLinecap="round" 
+    strokeLinejoin="round" 
+    className={className}
+  >
+    <line x1="4" x2="20" y1="12" y2="12" />
+    <line x1="4" x2="20" y1="6" y2="6" />
+    <line x1="4" x2="20" y1="18" y2="18" />
+  </svg>
+);
+
+const X = ({ size = 24, className = "" }: { size?: number, className?: string }) => (
+  <svg 
+    xmlns="http://www.w3.org/2000/svg" 
+    width={size} 
+    height={size} 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="currentColor" 
+    strokeWidth="2" 
+    strokeLinecap="round" 
+    strokeLinejoin="round" 
+    className={className}
+  >
+    <path d="M18 6 6 18" />
+    <path d="m6 6 12 12" />
+  </svg>
+);
+
 // --- Components: Geometric Illustrations ---
 
 const SaravaposIllustration = () => (
@@ -260,6 +297,7 @@ const stagger: Variants = {
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     // Artificial delay to ensure a smooth transition even on fast connections
@@ -269,11 +307,23 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isMenuOpen]);
+
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
+    setIsMenuOpen(false);
   };
 
   return (
@@ -317,18 +367,70 @@ function App() {
               initial="hidden"
               animate="visible"
               variants={navFade}
-              className="fixed top-0 left-0 w-full z-50 py-2 px-6 bg-[#050505]/95 border-b border-white/[0.05] pointer-events-none"
+              className="fixed top-0 left-0 w-full z-50 py-2 px-6 bg-[#050505]/95 border-b border-white/[0.05]"
             >
-              <div className="container-custom flex justify-between items-center pointer-events-auto">
-                <button onClick={() => scrollTo('home')} className="cursor-pointer hover:opacity-80 transition-opacity flex items-center">
+              <div className="container-custom flex justify-between items-center">
+                <button onClick={() => scrollTo('home')} className="cursor-pointer hover:opacity-80 transition-opacity flex items-center relative z-[60]">
                   <img src={logo} alt="Kunthive Labs" className="h-16 w-auto invert" />
                 </button>
-                <div className="flex items-center gap-12 text-[17px] font-semibold text-[#A1A1AA]">
+                
+                {/* Desktop Nav */}
+                <div className="hidden md:flex items-center gap-12 text-[17px] font-semibold text-[#A1A1AA]">
                   <button onClick={() => scrollTo('home')} className="hover:text-white transition-colors cursor-pointer">Home</button>
                   <button onClick={() => scrollTo('labs')} className="hover:text-white transition-colors cursor-pointer">Lab</button>
                   <button onClick={() => scrollTo('collaborate')} className="hover:text-white transition-colors cursor-pointer">Collaborate</button>
                 </div>
+
+                {/* Mobile Menu Toggle */}
+                <button 
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  className="md:hidden relative z-[60] p-2 text-[#A1A1AA] hover:text-white transition-colors"
+                  aria-label="Toggle Menu"
+                >
+                  {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+                </button>
               </div>
+
+              {/* Mobile Menu Overlay */}
+              <AnimatePresence>
+                {isMenuOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className="fixed inset-0 z-50 bg-[#050505] flex flex-col items-center justify-center gap-8 md:hidden"
+                  >
+                    <button 
+                      onClick={() => scrollTo('home')} 
+                      className="text-4xl font-bold hover:text-[#A1A1AA] transition-colors"
+                    >
+                      Home
+                    </button>
+                    <button 
+                      onClick={() => scrollTo('labs')} 
+                      className="text-4xl font-bold hover:text-[#A1A1AA] transition-colors"
+                    >
+                      Lab
+                    </button>
+                    <button 
+                      onClick={() => scrollTo('collaborate')} 
+                      className="text-4xl font-bold hover:text-[#A1A1AA] transition-colors"
+                    >
+                      Collaborate
+                    </button>
+                    
+                    <div className="flex gap-8 mt-12">
+                      <a href="https://github.com/kunthive-Labs" target="_blank" rel="noopener noreferrer" className="text-[#A1A1AA] hover:text-white transition-colors">
+                        <Github size={24} />
+                      </a>
+                      <a href="mailto:kunthive@gmail.com" target="_blank" rel="noopener noreferrer" className="text-[#A1A1AA] hover:text-white transition-colors">
+                        <Mail size={24} />
+                      </a>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.nav>
 
             {/* Hero Section */}
