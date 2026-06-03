@@ -132,7 +132,7 @@ const SaravaposIllustration = () => (
   </div>
 );
 
-const MargaIllustration = () => (
+const MarganaIllustration = () => (
   <div className="w-full h-full flex items-center justify-center p-8">
     <svg viewBox="0 0 1200 900" className="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -202,14 +202,14 @@ const projects = [
   },
   {
     id: "02",
-    title: "Marga",
+    title: "Margana",
     tagline: "Terminal-native multi-network realtime chat.",
-    description: "Marga unifies multiple communication networks into a single terminal experience. Users interact through one consistent TUI while adapters handle Discord and Matrix.",
+    description: "Margana unifies multiple communication networks into a single terminal experience. Users interact through one consistent TUI while adapters handle Discord and Matrix.",
     highlights: ["Unified event stream architecture", "Matrix direct integration", "Terminal-first UX", "Pluggable network adapters"],
     tech: ["Go", "Bubble Tea", "Matrix", "Discord"],
     status: "Active Development",
-    github: "https://github.com/Kunthive-Labs/marga",
-    illustration: <MargaIllustration />
+    github: "https://github.com/Kunthive-Labs/margana",
+    illustration: <MarganaIllustration />
   },
   {
     id: "03",
