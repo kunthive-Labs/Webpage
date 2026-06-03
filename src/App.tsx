@@ -440,7 +440,7 @@ function App() {
                   initial="hidden"
                   animate="visible"
                   variants={stagger}
-                  className="space-y-10"
+                  className="space-y-10 text-center md:text-left flex flex-col items-center md:items-start"
                 >
                   <motion.h1 
                     variants={fadeIn}
@@ -477,7 +477,7 @@ function App() {
                       {/* Left Column */}
                       <motion.div 
                         variants={stagger}
-                        className="space-y-10"
+                        className="space-y-10 flex flex-col items-center lg:items-start text-center lg:text-left"
                       >
                         <motion.div variants={fadeIn} className="flex items-center gap-4 text-xs font-medium tracking-[0.2em] text-[#52525B] uppercase">
                           <span>{project.id}</span>
@@ -485,7 +485,7 @@ function App() {
                           <span>{project.status}</span>
                         </motion.div>
                         
-                        <div className="space-y-6">
+                        <div className="space-y-6 flex flex-col items-center lg:items-start">
                           <div className="space-y-2">
                             <motion.h3 variants={fadeIn} className="text-3xl md:text-4xl font-semibold tracking-tight">{project.title}</motion.h3>
                             <motion.p variants={fadeIn} className="text-sm text-[#52525B] font-medium uppercase tracking-wider">{project.tagline}</motion.p>
@@ -495,7 +495,7 @@ function App() {
                             {project.description}
                           </motion.p>
 
-                          <motion.ul variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-[#71717A]">
+                          <motion.ul variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-[#71717A] text-left">
                             {project.highlights.map((highlight, index) => (
                               <motion.li key={index} variants={fadeIn} className="flex items-center gap-2">
                                 <div className="w-1 h-1 bg-[#3F3F46] rounded-full" />
