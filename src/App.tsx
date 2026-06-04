@@ -427,6 +427,9 @@ function App() {
                       <a href="mailto:kunthive@gmail.com" target="_blank" rel="noopener noreferrer" className="text-[#A1A1AA] hover:text-white transition-colors">
                         <Mail size={24} />
                       </a>
+                      <a href="https://discord.gg/kunthive" target="_blank" rel="noopener noreferrer" className="text-[#A1A1AA] hover:text-white transition-colors">
+                        <DiscordIcon size={24} />
+                      </a>
                     </div>
                   </motion.div>
                 )}
