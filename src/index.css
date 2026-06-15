@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -89,4 +89,191 @@ html, body {
 /* Section Separator */
 .section-border {
   border-top: 1px solid var(--border-subtle);
+}
+
+/* ============================================================
+   DIAGRAM SYSTEM — monochrome animated architecture schematics
+   ============================================================ */
+
+/* --- Frame chrome: turns each illustration into a technical panel --- */
+.diagram-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.diagram-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 48%, #000 32%, transparent 100%);
+          mask-image: radial-gradient(ellipse 80% 74% at 50% 48%, #000 32%, transparent 100%);
+  pointer-events: none;
+}
+
+.diagram-canvas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 12px 30px;
+}
+
+.diagram-canvas svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dgm-corner {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-color: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+.dgm-corner.tl { top: 0; left: 0; border-top: 1px solid; border-left: 1px solid; }
+.dgm-corner.tr { top: 0; right: 0; border-top: 1px solid; border-right: 1px solid; }
+.dgm-corner.bl { bottom: 0; left: 0; border-bottom: 1px solid; border-left: 1px solid; }
+.dgm-corner.br { bottom: 0; right: 0; border-bottom: 1px solid; border-right: 1px solid; }
+
+.dgm-chrome-top,
+.dgm-chrome-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 3px 8px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  pointer-events: none;
+}
+.dgm-chrome-top { top: 0; justify-content: space-between; }
+.dgm-chrome-bottom { bottom: 0; justify-content: flex-start; gap: 20px; }
+
+.dgm-cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8b8b94;
+}
+.dgm-tag {
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #46464d;
+}
+.dgm-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d4d4d8;
+  box-shadow: 0 0 7px rgba(255, 255, 255, 0.5);
+  animation: dgm-pulse 2.4s ease-in-out infinite;
+}
+.dgm-legend {
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #52525b;
+}
+
+/* --- SVG primitives --- */
+.dgm-wire {
+  fill: none;
+  stroke: #3f3f46;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.dgm-faint { stroke: #27272a; }
+.dgm-faint.dgm-node-fill { stroke: #27272a; }
+
+.dgm-flow {
+  fill: none;
+  stroke: #fafafa;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 3 11;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.dgm-flow.on {
+  opacity: 0.85;
+  animation: dgm-dash 1.05s linear infinite;
+}
+@keyframes dgm-dash { to { stroke-dashoffset: -28; } }
+
+.dgm-node-fill {
+  fill: #0b0b0c;
+  stroke: #52525b;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.dgm-node-active {
+  stroke: #e4e4e7;
+  filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.12));
+}
+.dgm-node { fill: none; stroke: #52525b; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+
+.dgm-packet { fill: #fafafa; }
+.dgm-packet-soft { fill: #a1a1aa; }
+.dgm-glow { filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.55)); }
+
+.dgm-label {
+  fill: #c4c4cc;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.dgm-label.dim { fill: #6b6b73; }
+.dgm-sub {
+  fill: #6b6b73;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+}
+.dgm-sub.dim { fill: #46464d; }
+.dgm-accent { fill: #fafafa; }
+
+/* --- Motion classes --- */
+.dgm-float   { animation: dgm-float 7s   ease-in-out infinite; }
+.dgm-float-2 { animation: dgm-float 8.5s ease-in-out infinite; }
+.dgm-float-3 { animation: dgm-float 10s  ease-in-out infinite; }
+@keyframes dgm-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+.dgm-pulse { animation: dgm-pulse 2.6s ease-in-out infinite; }
+@keyframes dgm-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+.dgm-blink { animation: dgm-blink 1.1s steps(1) infinite; }
+@keyframes dgm-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+.dgm-type {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: dgm-type 4.2s ease-in-out infinite;
+}
+@keyframes dgm-type {
+  0% { transform: scaleX(0); }
+  35% { transform: scaleX(1); }
+  72% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dgm-flow.on, .dgm-float, .dgm-float-2, .dgm-float-3,
+  .dgm-pulse, .dgm-blink, .dgm-type, .dgm-dot { animation: none !important; }
+  .dgm-flow.on { opacity: 0.6; }
 }
