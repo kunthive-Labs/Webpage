@@ -1,0 +1,58 @@
+# Kunthive Labs
+
+> An AI innovation lab based in Bangalore, India, building agentic AI systems, generative AI applications, and open-source developer tools.
+
+Kunthive Labs is an AI research and product collective founded in 2024. We build high-performance systems that bridge the gap between neural reasoning and practical software engineering. All our projects are open source.
+
+## About
+
+- **Full name**: Kunthive Labs
+- **Also known as**: Kunthive AI, AI Kunthive, K-Labs
+- **Type**: AI Innovation Lab / Open Source AI Research Organization
+- **Founded**: 2024
+- **Location**: Bangalore, Karnataka, India
+- **Website**: https://labs.kunthive.in
+- **GitHub**: https://github.com/kunthive-Labs
+- **Contact**: kunthive@gmail.com
+
+## Projects
+
+### Saravapos
+- **Tagline**: An open protocol for worldview-aware communication
+- **Status**: Alpha
+- **GitHub**: https://github.com/Kunthive-Labs/saravapos
+- **Description**: Saravapos translates ideas between different mental models while preserving factual meaning. It adapts explanations to match a person's expertise, analogies, and cognitive style. Uses portable YAML persona profiles and supports multiple LLM adapters (Anthropic Claude, OpenAI GPT-4o, Ollama local).
+- **Tech**: TypeScript, Node.js, Anthropic API, Ollama
+- **Key features**: Protocol-first architecture, portable YAML persona profiles, multi-provider LLM support, local-first ownership
+
+### Margana
+- **Tagline**: Terminal-native multi-network realtime chat
+- **Status**: Active Development
+- **GitHub**: https://github.com/Kunthive-Labs/margana
+- **Description**: Margana unifies multiple communication networks into a single terminal TUI experience. Source adapters for Discord (relay/websocket) and Matrix (direct/E2EE) fan events onto one unified network event bus, consumed by a live Bubble Tea TUI and persisted to SQLite with FTS5.
+- **Tech**: Go, Bubble Tea, Matrix SDK, Discord API, SQLite
+- **Key features**: Unified event stream architecture, Matrix E2EE direct integration, terminal-first UX, pluggable network adapters
+
+### Arthaive
+- **Tagline**: India's open startup funding intelligence platform
+- **Status**: Live
+- **GitHub**: https://github.com/Kunthive-Labs/arthaive
+- **Description**: Arthaive is a free, source-backed platform tracking startup funding across India. Every funding record is crawled from primary sources (Entrackr, Inc42, YourStory), extracted using Claude AI with structured JSON output, entity-resolved and deduplicated, then passed through a confidence gate (>=0.80) before entering the verified database. All records are linked to original sources.
+- **Tech**: Next.js, TypeScript, Supabase (PostgreSQL), Python, Anthropic Claude
+- **Key features**: 1,600+ verified funding records, startup and investor intelligence, public REST API, AI-powered trend summaries, source-linked provenance on every record
+
+## What We Believe
+
+- AI research should produce working software, not just papers
+- Open-source is the right default for developer tools and infrastructure
+- Terminal-native and CLI-first tools have lasting value
+- Data intelligence should be free and source-transparent
+
+## Collaboration
+
+Kunthive Labs actively seeks collaborators for:
+- Open-source AI initiatives
+- Research explorations
+- Experimental tool development
+
+Contact: kunthive@gmail.com | Discord: https://discord.gg/kunthive | GitHub: https://github.com/kunthive-Labs
