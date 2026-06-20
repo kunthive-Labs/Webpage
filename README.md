@@ -1,87 +1,62 @@
-# React + TypeScript + Vite
+# Kunthive Labs — Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> The official website for [Kunthive Labs](https://labs.kunthive.in) — an AI innovation lab in Bangalore building agentic AI systems, generative AI applications, and open-source developer tools.
 
-Currently, two official plugins are available:
+This is the marketing and project-showcase site for Kunthive Labs. It presents the lab's mission and walks through its open-source projects — [Saravapos](https://github.com/kunthive-Labs/Saravapos), [Margana](https://github.com/kunthive-Labs/Margana), and [Arthaive](https://github.com/kunthive-Labs/Arthaive) — with animated, interactive explainers of how each one works. The site is optimized for both humans and AI crawlers (it ships `llms.txt`, `llms-full.txt`, a sitemap, and structured headers).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- Animated landing experience built with Framer Motion
+- Interactive "how it works" walkthroughs for each Labs project
+- AI-discoverable: `llms.txt` / `llms-full.txt`, `sitemap.xml`, `robots.txt`
+- Security & caching headers configured for Vercel deployment
+- React Compiler enabled for optimized rendering
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## 🛠️ Tech Stack
 
-Note: This will impact Vite dev & build performances.
+- **React 19** with the React Compiler (Babel plugin)
+- **TypeScript**
+- **Vite** as the build tool
+- **Tailwind CSS v4** (via `@tailwindcss/vite`)
+- **Framer Motion** for animation
+- **Vercel** for hosting
 
-## Expanding the ESLint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
+- Node.js 18+ and npm
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-## Local Workflow
-
-Use the Vite scripts from `package.json` for day-to-day development:
-
+### Installation & local development
 ```bash
 npm install
-npm run dev
-npm run build
+npm run dev      # start the Vite dev server with HMR
 ```
 
-The main application code is under `src/`. Keep reusable UI in `src/components`, page-level behavior in the app entry files, and shared styling in the global CSS files.
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Build & preview
+```bash
+npm run build    # type-check (tsc -b) and build for production
+npm run preview  # preview the production build locally
+npm run lint     # run ESLint
 ```
+
+## 📁 Project Structure
+
+```
+.
+├── index.html            # entry HTML (SEO title, meta)
+├── src/
+│   ├── main.tsx          # app bootstrap
+│   ├── App.tsx           # page content & interactive sections
+│   └── index.css         # global / Tailwind styles
+├── public/               # static assets + llms.txt, sitemap, robots, icons
+├── vite.config.ts        # Vite + React + Tailwind config
+└── vercel.json           # deployment headers & caching
+```
+
+## 📄 License
+
+Proprietary — © Kunthive Labs. The code in the lab's open-source projects is licensed within their respective repositories.
+
+---
+
+Part of [kunthive-Labs](https://github.com/kunthive-Labs) — open experiments in AI & tooling.
