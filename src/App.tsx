@@ -701,7 +701,7 @@ function App() {
             >
               <div className="container-custom flex justify-between items-center">
                 <button onClick={() => scrollTo('home')} className="cursor-pointer hover:opacity-80 transition-opacity flex items-center relative z-[60]">
-                  <img src={logo} alt="Kunthive Labs" className="h-16 w-auto invert" />
+                  <img src={logo} alt="Kunthive Labs" className="h-24 md:h-28 w-auto invert" />
                 </button>
 
                 {/* Desktop Nav */}
