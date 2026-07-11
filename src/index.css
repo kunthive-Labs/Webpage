@@ -2,11 +2,69 @@
 @import "tailwindcss";
 
 :root {
+  /* Default variables are light theme */
+  --bg: #FAFAFA;
+  --text-primary: #09090B;
+  --text-secondary: #52525B;
+  --text-muted: #A1A1AA;
+  --text-soft: #71717A;
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --header-bg: rgba(250, 250, 250, 0.95);
+  --border-header: rgba(0, 0, 0, 0.05);
+  --logo-invert: invert(0);
+  --theme-active-bg: #E4E4E7;
+  
+  /* Diagram light theme colors */
+  --dgm-grid-color: rgba(0, 0, 0, 0.06);
+  --dgm-corner-color: rgba(0, 0, 0, 0.16);
+  --dgm-wire: #d4d4d8;
+  --dgm-faint: #e4e4e7;
+  --dgm-flow: #18181b;
+  --dgm-node-fill: #ffffff;
+  --dgm-node-stroke: #a1a1aa;
+  --dgm-node-active: #18181b;
+  --dgm-packet: #18181b;
+  --dgm-packet-soft: #71717a;
+  --dgm-glow: drop-shadow(0 0 5px rgba(0, 0, 0, 0.15));
+  --dgm-label: #27272a;
+  --dgm-label-dim: #71717a;
+  --dgm-sub: #71717a;
+  --dgm-sub-dim: #a1a1aa;
+  --dgm-accent: #18181b;
+}
+
+.dark {
+  /* Dark theme overrides */
   --bg: #050505;
   --text-primary: #FFFFFF;
   --text-secondary: #A1A1AA;
+  --text-muted: #52525B;
+  --text-soft: #71717A;
   --border-subtle: rgba(255, 255, 255, 0.06);
+  --header-bg: rgba(5, 5, 5, 0.95);
+  --border-header: rgba(255, 255, 255, 0.05);
+  --logo-invert: invert(1);
+  --theme-active-bg: #27272A;
+
+  /* Diagram dark theme colors */
+  --dgm-grid-color: rgba(255, 255, 255, 0.06);
+  --dgm-corner-color: rgba(255, 255, 255, 0.16);
+  --dgm-wire: #3f3f46;
+  --dgm-faint: #27272a;
+  --dgm-flow: #fafafa;
+  --dgm-node-fill: #0b0b0c;
+  --dgm-node-stroke: #52525b;
+  --dgm-node-active: #e4e4e7;
+  --dgm-packet: #fafafa;
+  --dgm-packet-soft: #a1a1aa;
+  --dgm-glow: drop-shadow(0 0 5px rgba(255, 255, 255, 0.55));
+  --dgm-label: #c4c4cc;
+  --dgm-label-dim: #6b6b73;
+  --dgm-sub: #6b6b73;
+  --dgm-sub-dim: #46464d;
+  --dgm-accent: #fafafa;
 }
+
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -105,7 +163,7 @@ html, body {
 .diagram-grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.4px);
+  background-image: radial-gradient(var(--dgm-grid-color) 1px, transparent 1.4px);
   background-size: 26px 26px;
   background-position: center;
   -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 48%, #000 32%, transparent 100%);
@@ -132,7 +190,7 @@ html, body {
   position: absolute;
   width: 13px;
   height: 13px;
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--dgm-corner-color);
   pointer-events: none;
 }
 .dgm-corner.tl { top: 0; left: 0; border-top: 1px solid; border-left: 1px solid; }
@@ -188,18 +246,18 @@ html, body {
 /* --- SVG primitives --- */
 .dgm-wire {
   fill: none;
-  stroke: #3f3f46;
+  stroke: var(--dgm-wire);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
-.dgm-faint { stroke: #27272a; }
-.dgm-faint.dgm-node-fill { stroke: #27272a; }
+.dgm-faint { stroke: var(--dgm-faint); }
+.dgm-faint.dgm-node-fill { stroke: var(--dgm-faint); }
 
 .dgm-flow {
   fill: none;
-  stroke: #fafafa;
+  stroke: var(--dgm-flow);
   stroke-width: 1.5;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
@@ -214,39 +272,39 @@ html, body {
 @keyframes dgm-dash { to { stroke-dashoffset: -28; } }
 
 .dgm-node-fill {
-  fill: #0b0b0c;
-  stroke: #52525b;
+  fill: var(--dgm-node-fill);
+  stroke: var(--dgm-node-stroke);
   stroke-width: 1.5;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 .dgm-node-active {
-  stroke: #e4e4e7;
-  filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.12));
+  stroke: var(--dgm-node-active);
+  filter: var(--dgm-glow);
 }
-.dgm-node { fill: none; stroke: #52525b; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.dgm-node { fill: none; stroke: var(--dgm-node-stroke); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 
-.dgm-packet { fill: #fafafa; }
-.dgm-packet-soft { fill: #a1a1aa; }
-.dgm-glow { filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.55)); }
+.dgm-packet { fill: var(--dgm-packet); }
+.dgm-packet-soft { fill: var(--dgm-packet-soft); }
+.dgm-glow { filter: var(--dgm-glow); }
 
 .dgm-label {
-  fill: #c4c4cc;
+  fill: var(--dgm-label);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 25px;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.dgm-label.dim { fill: #6b6b73; }
+.dgm-label.dim { fill: var(--dgm-label-dim); }
 .dgm-sub {
-  fill: #6b6b73;
+  fill: var(--dgm-sub);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 18px;
   letter-spacing: 0.05em;
 }
-.dgm-sub.dim { fill: #46464d; }
-.dgm-accent { fill: #fafafa; }
+.dgm-sub.dim { fill: var(--dgm-sub-dim); }
+.dgm-accent { fill: var(--dgm-accent); }
 
 /* --- Motion classes --- */
 .dgm-float   { animation: dgm-float 7s   ease-in-out infinite; }

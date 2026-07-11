@@ -114,6 +114,68 @@ const X = ({ size = 24, className = "" }: { size?: number, className?: string })
   </svg>
 );
 
+const Sun = ({ size = 20, className = "" }: { size?: number, className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2" />
+    <path d="M12 20v2" />
+    <path d="m4.93 4.93 1.41 1.41" />
+    <path d="m17.66 17.66 1.41 1.41" />
+    <path d="M2 12h2" />
+    <path d="M20 12h2" />
+    <path d="m6.34 17.66-1.41 1.41" />
+    <path d="m19.07 4.93-1.41 1.41" />
+  </svg>
+);
+
+const Moon = ({ size = 20, className = "" }: { size?: number, className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+  </svg>
+);
+
+const Monitor = ({ size = 20, className = "" }: { size?: number, className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <rect width="20" height="14" x="2" y="3" rx="2" />
+    <line x1="8" x2="16" y1="21" y2="21" />
+    <line x1="12" x2="12" y1="17" y2="21" />
+  </svg>
+);
+
+
 // --- Diagram primitives ----------------------------------------------------
 // A small kit of monochrome SVG building blocks shared by every architecture
 // diagram. `active` (driven by scroll-into-view) gates the draw-on + flow so
@@ -628,6 +690,9 @@ const stagger: Variants = {
 function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark' | 'system'>(() => {
+    return (localStorage.getItem('theme') as 'light' | 'dark' | 'system') || 'light';
+  });
 
   useEffect(() => {
     // Artificial delay to ensure a smooth transition even on fast connections
@@ -636,6 +701,30 @@ function App() {
     }, 1200);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const applyTheme = () => {
+      const isDark = theme === 'dark' || (theme === 'system' && mediaQuery.matches);
+      if (isDark) {
+        root.classList.add('dark');
+        root.style.colorScheme = 'dark';
+      } else {
+        root.classList.remove('dark');
+        root.style.colorScheme = 'light';
+      }
+    };
+
+    applyTheme();
+    localStorage.setItem('theme', theme);
+
+    if (theme === 'system') {
+      mediaQuery.addEventListener('change', applyTheme);
+      return () => mediaQuery.removeEventListener('change', applyTheme);
+    }
+  }, [theme]);
 
   useEffect(() => {
     if (isMenuOpen) {
@@ -657,7 +746,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black font-inter">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] selection:bg-[var(--text-primary)] selection:text-[var(--bg)] font-inter transition-colors duration-300">
 
       <AnimatePresence mode="wait">
         {isLoading ? (
@@ -666,7 +755,7 @@ function App() {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#050505]"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--bg)] transition-colors duration-300"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -674,13 +763,13 @@ function App() {
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col items-center gap-6"
             >
-              <img src={logo} alt="Loading" className="h-20 w-auto invert opacity-80" />
-              <div className="h-[1px] w-12 bg-white/10 overflow-hidden relative">
+              <img src={logo} alt="Loading" className="h-20 w-auto opacity-80" style={{ filter: 'var(--logo-invert)' }} />
+              <div className="h-[1px] w-12 bg-[var(--border-subtle)] overflow-hidden relative">
                 <motion.div
                   initial={{ x: "-100%" }}
                   animate={{ x: "100%" }}
                   transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute inset-0 bg-white/40"
+                  className="absolute inset-0 bg-[var(--text-primary)] opacity-40"
                 />
               </div>
             </motion.div>
@@ -697,24 +786,53 @@ function App() {
               initial="hidden"
               animate="visible"
               variants={navFade}
-              className="fixed top-0 left-0 w-full z-50 py-2 px-6 bg-[#050505]/95 border-b border-white/[0.05]"
+              className="fixed top-0 left-0 w-full z-50 py-2 px-6 bg-[var(--header-bg)] border-b border-[var(--border-subtle)] backdrop-blur-md transition-colors duration-300"
             >
               <div className="container-custom flex justify-between items-center">
                 <button onClick={() => scrollTo('home')} className="cursor-pointer hover:opacity-80 transition-opacity flex items-center relative z-[60]">
-                  <img src={logo} alt="Kunthive Labs" className="h-16 w-auto invert" />
+                  <img src={logo} alt="Kunthive Labs" className="h-16 w-auto" style={{ filter: 'var(--logo-invert)' }} />
                 </button>
 
                 {/* Desktop Nav */}
-                <div className="hidden md:flex items-center gap-12 text-[17px] font-semibold text-[#A1A1AA]">
-                  <button onClick={() => scrollTo('home')} className="hover:text-white transition-colors cursor-pointer">Home</button>
-                  <button onClick={() => scrollTo('labs')} className="hover:text-white transition-colors cursor-pointer">Lab</button>
-                  <button onClick={() => scrollTo('collaborate')} className="hover:text-white transition-colors cursor-pointer">Collaborate</button>
+                <div className="hidden md:flex items-center gap-12 text-[17px] font-semibold text-[var(--text-secondary)]">
+                  <button onClick={() => scrollTo('home')} className="hover:text-[var(--text-primary)] transition-colors cursor-pointer">Home</button>
+                  <button onClick={() => scrollTo('labs')} className="hover:text-[var(--text-primary)] transition-colors cursor-pointer">Lab</button>
+                  <button onClick={() => scrollTo('collaborate')} className="hover:text-[var(--text-primary)] transition-colors cursor-pointer">Collaborate</button>
+                  
+                  {/* Theme Switcher Segmented Controller */}
+                  <div className="flex items-center gap-0.5 ml-4">
+                    {(['system', 'light', 'dark'] as const).map((t) => {
+                      const isActive = theme === t;
+                      const Icon = t === 'light' ? Sun : t === 'dark' ? Moon : Monitor;
+                      return (
+                        <button
+                          key={t}
+                          onClick={() => setTheme(t)}
+                          className={`relative w-10 h-10 flex items-center justify-center transition-colors cursor-pointer rounded-none z-10 ${
+                            isActive
+                              ? 'text-[var(--text-primary)]'
+                              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                          }`}
+                          title={`${t.charAt(0).toUpperCase() + t.slice(1)} Mode`}
+                        >
+                          {isActive && (
+                            <motion.div
+                              layoutId="activeTheme"
+                              className="absolute inset-0 bg-[var(--theme-active-bg)] rounded-none -z-10"
+                              transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                            />
+                          )}
+                          <Icon size={20} />
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 {/* Mobile Menu Toggle */}
                 <button
                   onClick={() => setIsMenuOpen(!isMenuOpen)}
-                  className="md:hidden relative z-[60] p-2 text-[#A1A1AA] hover:text-white transition-colors"
+                  className="md:hidden relative z-[60] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                   aria-label="Toggle Menu"
                 >
                   {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
@@ -729,35 +847,64 @@ function App() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -20 }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className="fixed inset-0 z-50 bg-[#050505] flex flex-col items-center justify-center gap-8 md:hidden"
+                    className="fixed inset-0 z-50 bg-[var(--bg)] flex flex-col items-center justify-center gap-8 md:hidden"
                   >
                     <button
                       onClick={() => scrollTo('home')}
-                      className="text-4xl font-bold hover:text-[#A1A1AA] transition-colors"
+                      className="text-4xl font-bold hover:text-[var(--text-secondary)] transition-colors"
                     >
                       Home
                     </button>
                     <button
                       onClick={() => scrollTo('labs')}
-                      className="text-4xl font-bold hover:text-[#A1A1AA] transition-colors"
+                      className="text-4xl font-bold hover:text-[var(--text-secondary)] transition-colors"
                     >
                       Lab
                     </button>
                     <button
                       onClick={() => scrollTo('collaborate')}
-                      className="text-4xl font-bold hover:text-[#A1A1AA] transition-colors"
+                      className="text-4xl font-bold hover:text-[var(--text-secondary)] transition-colors"
                     >
                       Collaborate
                     </button>
 
-                    <div className="flex gap-8 mt-12">
-                      <a href="https://github.com/kunthive-Labs" target="_blank" rel="noopener noreferrer" className="text-[#A1A1AA] hover:text-white transition-colors">
+                    {/* Mobile Theme Switcher */}
+                    <div className="flex items-center gap-0.5 mt-8">
+                      {(['system', 'light', 'dark'] as const).map((t) => {
+                        const isActive = theme === t;
+                        const Icon = t === 'light' ? Sun : t === 'dark' ? Moon : Monitor;
+                        return (
+                          <button
+                            key={t}
+                            onClick={() => setTheme(t)}
+                            className={`relative px-4 py-2.5 flex items-center gap-2 font-medium text-sm transition-colors cursor-pointer rounded-none z-10 ${
+                              isActive
+                                ? 'text-[var(--text-primary)]'
+                                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                            }`}
+                          >
+                            {isActive && (
+                              <motion.div
+                                layoutId="activeMobileTheme"
+                                className="absolute inset-0 bg-[var(--theme-active-bg)] rounded-none -z-10"
+                                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                              />
+                            )}
+                            <Icon size={18} />
+                            <span className="capitalize text-xs">{t}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex gap-8 mt-8">
+                      <a href="https://github.com/kunthive-Labs" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
                         <Github size={24} />
                       </a>
-                      <a href="mailto:kunthive@gmail.com" target="_blank" rel="noopener noreferrer" className="text-[#A1A1AA] hover:text-white transition-colors">
+                      <a href="mailto:hello@kunthive.in" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
                         <Mail size={24} />
                       </a>
-                      <a href="https://discord.gg/kunthive" target="_blank" rel="noopener noreferrer" className="text-[#A1A1AA] hover:text-white transition-colors">
+                      <a href="https://discord.gg/kunthive" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
                         <DiscordIcon size={24} />
                       </a>
                     </div>
@@ -777,14 +924,14 @@ function App() {
                 >
                   <motion.h1
                     variants={fadeIn}
-                    className="hero-heading font-bold text-white max-w-[1100px] tracking-[-0.04em]"
+                    className="hero-heading font-bold text-[var(--text-primary)] max-w-[1100px] tracking-[-0.04em]"
                   >
                     Building the future of intelligent software.
                   </motion.h1>
 
                   <motion.p
                     variants={fadeIn}
-                    className="text-xl md:text-2xl text-[#A1A1AA] font-normal leading-relaxed max-w-[720px]"
+                    className="text-xl md:text-2xl text-[var(--text-secondary)] font-normal leading-relaxed max-w-[720px]"
                   >
                     Kunthive Labs is an AI research and product collective. We build high-performance systems that bridge the gap between neural reasoning and symbolic logic.
                   </motion.p>
@@ -812,26 +959,26 @@ function App() {
                         variants={stagger}
                         className="space-y-10 flex flex-col items-center lg:items-start text-center lg:text-left"
                       >
-                        <motion.div variants={fadeIn} className="flex items-center gap-4 text-xs font-medium tracking-[0.2em] text-[#52525B] uppercase">
+                        <motion.div variants={fadeIn} className="flex items-center gap-4 text-xs font-medium tracking-[0.2em] text-[var(--text-muted)] uppercase">
                           <span>{project.id}</span>
-                          <div className="w-1 h-1 bg-[#27272A] rounded-full" />
+                          <div className="w-1 h-1 bg-[var(--border-subtle)] rounded-full" />
                           <span>{project.status}</span>
                         </motion.div>
 
                         <div className="space-y-6 flex flex-col items-center lg:items-start">
                           <div className="space-y-2">
                             <motion.h3 variants={fadeIn} className="text-3xl md:text-4xl font-semibold tracking-tight">{project.title}</motion.h3>
-                            <motion.p variants={fadeIn} className="text-sm text-[#52525B] font-medium uppercase tracking-wider">{project.tagline}</motion.p>
+                            <motion.p variants={fadeIn} className="text-sm text-[var(--text-muted)] font-medium uppercase tracking-wider">{project.tagline}</motion.p>
                           </div>
 
-                          <motion.p variants={fadeIn} className="text-lg text-[#A1A1AA] leading-relaxed font-normal max-w-[540px]">
+                          <motion.p variants={fadeIn} className="text-lg text-[var(--text-secondary)] leading-relaxed font-normal max-w-[540px]">
                             {project.description}
                           </motion.p>
 
-                          <motion.ul variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-[#71717A] text-left">
+                          <motion.ul variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-[var(--text-soft)] text-left">
                             {project.highlights.map((highlight, index) => (
                               <motion.li key={index} variants={fadeIn} className="flex items-center gap-2">
-                                <div className="w-1 h-1 bg-[#3F3F46] rounded-full" />
+                                <div className="w-1 h-1 bg-[var(--text-muted)] rounded-full" />
                                 {highlight}
                               </motion.li>
                             ))}
@@ -843,9 +990,9 @@ function App() {
                             href={project.github}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group inline-flex items-center gap-3 text-sm font-medium text-white transition-all"
+                            className="group inline-flex items-center gap-3 text-sm font-medium text-[var(--text-primary)] transition-all"
                           >
-                            <Github size={18} className="text-[#A1A1AA] group-hover:text-white transition-colors" />
+                            <Github size={18} className="text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors" />
                             <span className="link-underline">View Project</span>
                             <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                           </a>
@@ -890,14 +1037,14 @@ function App() {
                 >
                   <motion.h2
                     variants={fadeIn}
-                    className="text-4xl md:text-6xl font-bold tracking-tight text-white"
+                    className="text-4xl md:text-6xl font-bold tracking-tight text-[var(--text-primary)]"
                   >
                     Build with us.
                   </motion.h2>
 
                   <motion.p
                     variants={fadeIn}
-                    className="text-xl md:text-2xl text-[#A1A1AA] leading-relaxed font-normal"
+                    className="text-xl md:text-2xl text-[var(--text-secondary)] leading-relaxed font-normal"
                   >
                     We are actively seeking collaborators for open-source AI initiatives, research explorations, and experimental tool development.
                   </motion.p>
@@ -910,17 +1057,17 @@ function App() {
                       href="https://github.com/kunthive-Labs"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
+                      className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-all duration-300 hover:scale-110"
                       aria-label="GitHub"
                     >
                       <Github size={32} />
                     </a>
 
                     <a
-                      href="https://mail.google.com/mail/?view=cm&fs=1&to=kunthive@gmail.com"
+                      href="mailto:hello@kunthive.in"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
+                      className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-all duration-300 hover:scale-110"
                       aria-label="Email"
                     >
                       <Mail size={32} />
@@ -930,7 +1077,7 @@ function App() {
                       href="https://discord.gg/kunthive" // Placeholder link
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#52525B] hover:text-white transition-all duration-300 hover:scale-110"
+                      className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-all duration-300 hover:scale-110"
                       aria-label="Discord"
                     >
                       <DiscordIcon size={32} />
@@ -948,14 +1095,14 @@ function App() {
               variants={fadeIn}
               className="section-border py-12"
             >
-              <div className="container-custom flex justify-between items-center text-[11px] font-medium tracking-[0.2em] text-[#52525B] uppercase">
+              <div className="container-custom flex justify-between items-center text-[11px] font-medium tracking-[0.2em] text-[var(--text-muted)] uppercase">
                 <span>Kunthive Labs © 2026</span>
                 <div className="hidden sm:flex gap-12">
                   {projects.map((project) => (
                     <button
                       key={project.id}
                       onClick={() => scrollTo(project.title.toLowerCase())}
-                      className="hover:text-white cursor-pointer transition-colors"
+                      className="hover:text-[var(--text-primary)] cursor-pointer transition-colors"
                     >
                       {project.title}
                     </button>
