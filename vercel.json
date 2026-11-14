@@ -1,4 +1,9 @@
 {
+  "rewrites": [
+    { "source": "/privacy-policy", "destination": "/index.html" },
+    { "source": "/terms-and-conditions", "destination": "/index.html" },
+    { "source": "/cookie-policy", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
