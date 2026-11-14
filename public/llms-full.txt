@@ -13,7 +13,7 @@ Kunthive Labs is an AI research and product collective founded in 2024. We build
 - **Location**: Bangalore, Karnataka, India
 - **Website**: https://labs.kunthive.in
 - **GitHub**: https://github.com/kunthive-Labs
-- **Contact**: hello@kunthive.in
+- **Contact**: labs@kunthive.in
 
 ## Projects
 
@@ -55,7 +55,7 @@ Kunthive Labs actively seeks collaborators for:
 - Research explorations
 - Experimental tool development
 
-Contact: hello@kunthive.in | Discord: https://discord.gg/kunthive | GitHub: https://github.com/kunthive-Labs
+Contact: labs@kunthive.in | Discord: https://discord.gg/kunthive | GitHub: https://github.com/kunthive-Labs
 
 ---
 
@@ -107,4 +107,4 @@ Margana is a terminal-native multi-network realtime chat client that unifies Dis
 Arthaive is India's open startup funding intelligence platform — a free, source-backed service with 1,600+ verified funding records, a public REST API, and AI-powered trend summaries.
 
 **How can I collaborate with Kunthive Labs?**
-Reach out via email at hello@kunthive.in, join the Discord at https://discord.gg/kunthive, or contribute on GitHub at https://github.com/kunthive-Labs.
+Reach out via email at labs@kunthive.in, join the Discord at https://discord.gg/kunthive, or contribute on GitHub at https://github.com/kunthive-Labs.

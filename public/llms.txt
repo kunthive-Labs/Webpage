@@ -13,7 +13,7 @@ Kunthive Labs is an AI research and product collective founded in 2024. We build
 - **Location**: Bangalore, Karnataka, India
 - **Website**: https://labs.kunthive.in
 - **GitHub**: https://github.com/kunthive-Labs
-- **Contact**: hello@kunthive.in
+- **Contact**: labs@kunthive.in
 
 ## Projects
 
@@ -55,4 +55,4 @@ Kunthive Labs actively seeks collaborators for:
 - Research explorations
 - Experimental tool development
 
-Contact: hello@kunthive.in | Discord: https://discord.gg/kunthive | GitHub: https://github.com/kunthive-Labs
+Contact: labs@kunthive.in | Discord: https://discord.gg/kunthive | GitHub: https://github.com/kunthive-Labs
