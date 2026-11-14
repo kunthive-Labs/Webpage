@@ -3,6 +3,11 @@ import { motion, AnimatePresence, useInView } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import type { ReactNode } from 'react';
 import logo from './assets/klab-logo.png';
+import CookieConsent from './CookieConsent';
+import { CONSENT_KEY, readConsent, readTheme } from './consent';
+import type { Consent } from './consent';
+import LegalPage from './LegalPage';
+import { getLegalPage, legalLinks } from './legal-links';
 
 // --- Components: Icons ---
 
@@ -688,11 +693,32 @@ const stagger: Variants = {
 // --- Main Component ---
 
 function App() {
+  const legalPage = getLegalPage();
   const [isLoading, setIsLoading] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<'light' | 'dark' | 'system'>(() => {
-    return (localStorage.getItem('theme') as 'light' | 'dark' | 'system') || 'light';
-  });
+  const [consent, setConsent] = useState(readConsent);
+  const [isConsentOpen, setIsConsentOpen] = useState(() => readConsent() === null);
+  const [theme, setTheme] = useState(readTheme);
+  const consentTriggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (legalPage) {
+      document.title = `${legalPage.title} | Kunthive Labs`;
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://labs.kunthive.in${legalPage.href}`);
+      document.querySelector('meta[name="description"]')?.setAttribute('content', `${legalPage.title} for the Kunthive Labs website. Contact labs@kunthive.in with questions.`);
+    }
+  }, [legalPage]);
+
+  const chooseConsent = (choice: Consent) => {
+    try {
+      localStorage.setItem(CONSENT_KEY, choice);
+    } catch {
+      // Keep the choice for this visit when browser storage is unavailable.
+    }
+    setConsent(choice);
+    setIsConsentOpen(false);
+    if (consent !== null) consentTriggerRef.current?.focus({ preventScroll: true });
+  };
 
   useEffect(() => {
     // Artificial delay to ensure a smooth transition even on fast connections
@@ -718,13 +744,18 @@ function App() {
     };
 
     applyTheme();
-    localStorage.setItem('theme', theme);
+    try {
+      if (consent === 'preferences') localStorage.setItem('theme', theme);
+      else localStorage.removeItem('theme');
+    } catch {
+      // Theme switching still works when browser storage is unavailable.
+    }
 
     if (theme === 'system') {
       mediaQuery.addEventListener('change', applyTheme);
       return () => mediaQuery.removeEventListener('change', applyTheme);
     }
-  }, [theme]);
+  }, [theme, consent]);
 
   useEffect(() => {
     if (isMenuOpen) {
@@ -744,6 +775,15 @@ function App() {
     }
     setIsMenuOpen(false);
   };
+
+  if (legalPage) {
+    return (
+      <>
+        <LegalPage page={legalPage} onCookieSettings={() => setIsConsentOpen(true)} onToggleTheme={() => setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark')} />
+        {isConsentOpen && <CookieConsent onChoose={chooseConsent} />}
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] selection:bg-[var(--text-primary)] selection:text-[var(--bg)] font-inter transition-colors duration-300">
@@ -901,7 +941,7 @@ function App() {
                       <a href="https://github.com/kunthive-Labs" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
                         <Github size={24} />
                       </a>
-                      <a href="mailto:hello@kunthive.in" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
+                      <a href="mailto:labs@kunthive.in" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
                         <Mail size={24} />
                       </a>
                       <a href="https://discord.gg/kunthive" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
@@ -1064,7 +1104,7 @@ function App() {
                     </a>
 
                     <a
-                      href="mailto:hello@kunthive.in"
+                      href="mailto:labs@kunthive.in"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-all duration-300 hover:scale-110"
@@ -1095,24 +1135,39 @@ function App() {
               variants={fadeIn}
               className="section-border py-12"
             >
-              <div className="container-custom flex justify-between items-center text-[11px] font-medium tracking-[0.2em] text-[var(--text-muted)] uppercase">
-                <span>Kunthive Labs © 2026</span>
-                <div className="hidden sm:flex gap-12">
+              <div className="container-custom site-footer-grid">
+                <span className="site-footer-copyright">Kunthive Labs © 2026</span>
+                <nav className="site-footer-projects" aria-label="Projects">
                   {projects.map((project) => (
                     <button
                       key={project.id}
                       onClick={() => scrollTo(project.title.toLowerCase())}
-                      className="hover:text-[var(--text-primary)] cursor-pointer transition-colors"
+                      className="cursor-pointer"
                     >
                       {project.title}
                     </button>
                   ))}
-                </div>
+                </nav>
+                <nav className="site-footer-legal" aria-label="Legal">
+                  {legalLinks.map((link) => <a key={link.href} href={link.href}>{link.title}</a>)}
+                  <button
+                    ref={consentTriggerRef}
+                    type="button"
+                    onClick={() => setIsConsentOpen(true)}
+                    aria-expanded={isConsentOpen}
+                    className="cookie-settings-link"
+                  >
+                    Cookie settings
+                  </button>
+                </nav>
+                <a className="site-footer-contact" href="mailto:labs@kunthive.in">labs@kunthive.in</a>
               </div>
             </motion.footer>
           </motion.div>
         )}
       </AnimatePresence>
+
+      {!isLoading && isConsentOpen && <CookieConsent onChoose={chooseConsent} />}
 
     </div>
   );
